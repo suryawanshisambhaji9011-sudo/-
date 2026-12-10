@@ -1,0 +1,6 @@
+{
+  "name": "SPARDHA LIVE",
+  "description": "SPARDHA LIVE - स्पर्धा परीक्षांच्या तयारीसाठी एक विश्वासार्ह अँड्रॉइड अ‍ॅप्लिकेशन. तयारी आजची, यश उद्याचे!",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

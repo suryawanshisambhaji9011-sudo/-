@@ -1,0 +1,98 @@
+<resources>
+    <string name="app_name">SPARDHA LIVE</string>
+    <string name="app_tagline">तयारी आजची, यश उद्याचे!</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_tests">Tests</string>
+    <string name="nav_learn">Learn</string>
+    <string name="nav_ranking">Ranking</string>
+    <string name="nav_profile">Profile</string>
+    <string name="cd_back">Go back</string>
+    <string name="cd_settings">Open settings</string>
+    <string name="cd_app_logo">SPARDHA LIVE Logo</string>
+    <string name="cd_student_avatar">Student profile avatar</string>
+
+    <!-- Splash -->
+    <string name="splash_preparing">Starting up…</string>
+
+    <!-- Home Dashboard -->
+    <string name="welcome_greeting">Welcome, Student!</string>
+    <string name="welcome_subtitle">Prepare smartly for your competitive exam journey.</string>
+    <string name="student_name_placeholder">Student Name (Placeholder)</string>
+    <string name="student_id_placeholder">Student ID: SL-0000</string>
+    <string name="phase_badge">Phase 1 • Foundation</string>
+    <string name="section_explore_title">Explore Modules</string>
+    <string name="coming_soon_badge">Soon</string>
+    <string name="coming_soon_message">This feature will be available soon.</string>
+    <string name="coming_soon_subtext">This section will be activated in an upcoming development phase. Stay tuned for SPARDHA LIVE updates.</string>
+    <string name="action_ok">Got it</string>
+
+    <!-- Dashboard Feature Cards -->
+    <string name="feature_live_test_title">Live Test</string>
+    <string name="feature_live_test_desc">Scheduled live exam sessions</string>
+    <string name="feature_practice_test_title">Practice Test</string>
+    <string name="feature_practice_test_desc">Subject and topic-wise practice</string>
+    <string name="feature_subject_study_title">Subject-wise Study</string>
+    <string name="feature_subject_study_desc">Structured notes and study material</string>
+    <string name="feature_current_affairs_title">Current Affairs</string>
+    <string name="feature_current_affairs_desc">Daily and weekly key updates</string>
+    <string name="feature_ai_learning_title">AI Learning</string>
+    <string name="feature_ai_learning_desc">Smart guidance and doubt support</string>
+    <string name="feature_leaderboard_title">Leaderboard</string>
+    <string name="feature_leaderboard_desc">State-level scores and rankings</string>
+    <string name="feature_my_progress_title">My Progress</string>
+    <string name="feature_my_progress_desc">Preparation overview and insights</string>
+
+    <!-- Tests Screen -->
+    <string name="tests_subtitle">Live and practice test modules will appear here.</string>
+    <string name="tests_placeholder_note">The examination system will be enabled in a future phase.</string>
+    <string name="feature_pyq_title">Previous Papers</string>
+    <string name="feature_pyq_desc">Archive of previous competitive exam papers</string>
+
+    <!-- Learn Screen -->
+    <string name="learn_subtitle">Curriculum, study notes, and smart learning tools.</string>
+    <string name="learn_placeholder_note">Study modules will be made available in upcoming phases.</string>
+
+    <!-- Ranking Screen -->
+    <string name="ranking_subtitle">Leaderboard standings and personal progress reports.</string>
+    <string name="ranking_empty_title">Ranking Module Planned</string>
+    <string name="ranking_empty_desc">This feature will be available soon. Once tests begin, your rank and progress will appear here.</string>
+
+    <!-- Profile Screen -->
+    <string name="profile_header_title">Student Profile</string>
+    <string name="profile_account_note">Account and login features will be available in upcoming phases.</string>
+    <string name="profile_preferences_section">Preferences &amp; Info</string>
+    <string name="profile_language_settings">Language Settings</string>
+    <string name="profile_theme_settings">Theme Settings</string>
+    <string name="profile_about_app">About Application</string>
+    <string name="profile_app_version">App Version</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance_section">Appearance &amp; Theme</string>
+    <string name="settings_theme_light">Light Mode</string>
+    <string name="settings_theme_light_desc">Clean and bright white interface</string>
+    <string name="settings_theme_dark">Dark Mode</string>
+    <string name="settings_theme_dark_desc">Comfortable deep navy dark interface</string>
+    <string name="settings_theme_system">System Default</string>
+    <string name="settings_theme_system_desc">Follow your device theme setting</string>
+    <string name="settings_language_section">Application Language</string>
+    <string name="settings_language_desc">All menus and text will display in your chosen language.</string>
+    <string name="lang_marathi">मराठी</string>
+    <string name="lang_marathi_sub">Marathi (Default)</string>
+    <string name="lang_hindi">हिन्दी</string>
+    <string name="lang_hindi_sub">Hindi</string>
+    <string name="lang_english">English</string>
+    <string name="lang_english_sub">English</string>
+
+    <!-- About Screen -->
+    <string name="about_title">About Application</string>
+    <string name="about_description">SPARDHA LIVE is a modern, fast, and reliable learning application built for competitive exam aspirants. This is Phase 1 (Foundation Architecture); live tests, study resources, and analytics will be added incrementally in upcoming phases.</string>
+    <string name="about_vision_title">Our Vision</string>
+    <string name="about_vision_body">Delivering high-quality competitive exam guidance to every student in a clean, accessible experience in their preferred language.</string>
+    <string name="about_languages_title">Supported Languages</string>
+    <string name="about_languages_body">Marathi (Default), Hindi, English</string>
+    <string name="about_phase_label">Project Phase</string>
+    <string name="about_phase_value">Phase 1 — Foundation Architecture</string>
+</resources>

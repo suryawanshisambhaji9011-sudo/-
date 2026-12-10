@@ -1,0 +1,105 @@
+package com.example
+
+import com.example.data.model.AppLanguage
+import com.example.data.model.ThemeMode
+import com.example.data.model.UserPreferences
+import com.example.data.preferences.UserPreferencesRepository
+import com.example.domain.usecase.ObserveUserPreferencesUseCase
+import com.example.domain.usecase.UpdateLanguageUseCase
+import com.example.domain.usecase.UpdateThemeModeUseCase
+import com.example.ui.viewmodel.MainViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class MainViewModelTest {
+
+  private val testDispatcher = StandardTestDispatcher()
+
+  private class FakeUserPreferencesRepository : UserPreferencesRepository {
+    private val state = MutableStateFlow(UserPreferences())
+    override val userPreferencesFlow: Flow<UserPreferences> = state
+
+    override suspend fun updateThemeMode(themeMode: ThemeMode) {
+      state.value = state.value.copy(themeMode = themeMode)
+    }
+
+    override suspend fun updateLanguage(language: AppLanguage) {
+      state.value = state.value.copy(language = language)
+    }
+  }
+
+  @Before
+  fun setup() {
+    Dispatchers.setMain(testDispatcher)
+  }
+
+  @After
+  fun tearDown() {
+    Dispatchers.resetMain()
+  }
+
+  @Test
+  fun `default preferences start with Marathi and System theme`() = runTest {
+    val repo = FakeUserPreferencesRepository()
+    val viewModel = MainViewModel(
+      observeUserPreferences = ObserveUserPreferencesUseCase(repo),
+      updateThemeModeUseCase = UpdateThemeModeUseCase(repo),
+      updateLanguageUseCase = UpdateLanguageUseCase(repo),
+    )
+
+    val collectJob = backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+      viewModel.uiState.collect {}
+    }
+    testDispatcher.scheduler.advanceUntilIdle()
+
+    val state = viewModel.uiState.first { it.isPreferencesLoaded }
+    assertEquals(AppLanguage.MARATHI, state.preferences.language)
+    assertEquals(ThemeMode.SYSTEM, state.preferences.themeMode)
+    assertFalse(state.isSplashFinished)
+
+    viewModel.completeSplash()
+    testDispatcher.scheduler.advanceUntilIdle()
+    assertTrue(viewModel.uiState.value.isSplashFinished)
+
+    collectJob.cancel()
+  }
+
+  @Test
+  fun `updating theme mode and language updates uiState`() = runTest {
+    val repo = FakeUserPreferencesRepository()
+    val viewModel = MainViewModel(
+      observeUserPreferences = ObserveUserPreferencesUseCase(repo),
+      updateThemeModeUseCase = UpdateThemeModeUseCase(repo),
+      updateLanguageUseCase = UpdateLanguageUseCase(repo),
+    )
+
+    val collectJob = backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+      viewModel.uiState.collect {}
+    }
+
+    viewModel.updateThemeMode(ThemeMode.DARK)
+    viewModel.updateLanguage(AppLanguage.ENGLISH)
+    testDispatcher.scheduler.advanceUntilIdle()
+
+    assertEquals(ThemeMode.DARK, viewModel.uiState.value.preferences.themeMode)
+    assertEquals(AppLanguage.ENGLISH, viewModel.uiState.value.preferences.language)
+
+    collectJob.cancel()
+  }
+}

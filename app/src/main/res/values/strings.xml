@@ -1,0 +1,98 @@
+<resources>
+    <string name="app_name">SPARDHA LIVE</string>
+    <string name="app_tagline">तयारी आजची, यश उद्याचे!</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">मुख्यपृष्ठ</string>
+    <string name="nav_tests">चाचण्या</string>
+    <string name="nav_learn">अभ्यास</string>
+    <string name="nav_ranking">क्रमवारी</string>
+    <string name="nav_profile">प्रोफाइल</string>
+    <string name="cd_back">मागे जा</string>
+    <string name="cd_settings">सेटिंग्ज उघडा</string>
+    <string name="cd_app_logo">SPARDHA LIVE लोगो</string>
+    <string name="cd_student_avatar">विद्यार्थी प्रोफाइल फोटो</string>
+
+    <!-- Splash -->
+    <string name="splash_preparing">सुरू होत आहे…</string>
+
+    <!-- Home Dashboard -->
+    <string name="welcome_greeting">नमस्कार, विद्यार्थी!</string>
+    <string name="welcome_subtitle">स्पर्धा परीक्षेच्या यशस्वी प्रवासासाठी सज्ज व्हा.</string>
+    <string name="student_name_placeholder">विद्यार्थी नाव (नियोजित)</string>
+    <string name="student_id_placeholder">विद्यार्थी आयडी: SL-0000</string>
+    <string name="phase_badge">टप्पा १ • पायाभूत आवृत्ती</string>
+    <string name="section_explore_title">प्रमुख विभाग</string>
+    <string name="coming_soon_badge">लवकरच</string>
+    <string name="coming_soon_message">ही सुविधा लवकरच उपलब्ध होईल.</string>
+    <string name="coming_soon_subtext">हा विभाग पुढील विकास टप्प्यात सक्रिय केला जाईल. स्पर्धा लाईव्हच्या नवीन अद्यतनांसाठी संपर्कात राहा.</string>
+    <string name="action_ok">ठीक आहे</string>
+
+    <!-- Dashboard Feature Cards -->
+    <string name="feature_live_test_title">लाइव्ह चाचणी</string>
+    <string name="feature_live_test_desc">वेळापत्रकानुसार थेट सराव परीक्षा</string>
+    <string name="feature_practice_test_title">सराव चाचणी</string>
+    <string name="feature_practice_test_desc">विषय व घटकनिहाय प्रश्नसराव</string>
+    <string name="feature_subject_study_title">विषयनिहाय अभ्यास</string>
+    <string name="feature_subject_study_desc">संरचित नोट्स आणि अभ्यास साहित्य</string>
+    <string name="feature_current_affairs_title">चालू घडामोडी</string>
+    <string name="feature_current_affairs_desc">दैनिक व साप्ताहिक महत्त्वाच्या घडामोडी</string>
+    <string name="feature_ai_learning_title">AI शिक्षण</string>
+    <string name="feature_ai_learning_desc">स्मार्ट मार्गदर्शन व शंका निरसन</string>
+    <string name="feature_leaderboard_title">गुणवत्ता यादी</string>
+    <string name="feature_leaderboard_desc">राज्यस्तरीय गुण व क्रमवारी</string>
+    <string name="feature_my_progress_title">माझी प्रगती</string>
+    <string name="feature_my_progress_desc">तयारीचा आढावा आणि विश्लेषण</string>
+
+    <!-- Tests Screen -->
+    <string name="tests_subtitle">थेट आणि सराव चाचणी विभाग येथे उपलब्ध होतील.</string>
+    <string name="tests_placeholder_note">चाचणी प्रणाली पुढील टप्प्यात कार्यान्वित केली जाईल.</string>
+    <string name="feature_pyq_title">मागील प्रश्नपत्रिका</string>
+    <string name="feature_pyq_desc">स्पर्धा परीक्षांच्या मागील प्रश्नपत्रिकांचा संग्रह</string>
+
+    <!-- Learn Screen -->
+    <string name="learn_subtitle">अभ्यासक्रम, नोट्स आणि स्मार्ट शिक्षण साधने.</string>
+    <string name="learn_placeholder_note">अभ्यास साहित्य पुढील टप्प्यात उपलब्ध केले जाईल.</string>
+
+    <!-- Ranking Screen -->
+    <string name="ranking_subtitle">गुणवत्ता यादी आणि वैयक्तिक प्रगती अहवाल.</string>
+    <string name="ranking_empty_title">क्रमवारी विभाग नियोजित आहे</string>
+    <string name="ranking_empty_desc">ही सुविधा लवकरच उपलब्ध होईल. चाचण्या सुरू झाल्यावर तुमची क्रमवारी आणि प्रगती येथे दिसेल.</string>
+
+    <!-- Profile Screen -->
+    <string name="profile_header_title">विद्यार्थी प्रोफाइल</string>
+    <string name="profile_account_note">खाते आणि लॉगिन सुविधा पुढील टप्प्यात उपलब्ध होतील.</string>
+    <string name="profile_preferences_section">प्राधान्ये आणि माहिती</string>
+    <string name="profile_language_settings">भाषा सेटिंग्ज</string>
+    <string name="profile_theme_settings">थीम सेटिंग्ज</string>
+    <string name="profile_about_app">अ‍ॅपबद्दल माहिती</string>
+    <string name="profile_app_version">अ‍ॅप आवृत्ती</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">सेटिंग्ज</string>
+    <string name="settings_appearance_section">दिसणे व थीम</string>
+    <string name="settings_theme_light">लाइट मोड</string>
+    <string name="settings_theme_light_desc">स्वच्छ आणि उजळ पांढरा इंटरफेस</string>
+    <string name="settings_theme_dark">डार्क मोड</string>
+    <string name="settings_theme_dark_desc">डोळ्यांना आरामदायक गडद निळी थीम</string>
+    <string name="settings_theme_system">सिस्टीम डिफॉल्ट</string>
+    <string name="settings_theme_system_desc">डिव्हाइसच्या थीम सेटिंगनुसार</string>
+    <string name="settings_language_section">अ‍ॅपची भाषा</string>
+    <string name="settings_language_desc">सर्व मेनू आणि मजकूर निवडलेल्या भाषेत दिसतील.</string>
+    <string name="lang_marathi">मराठी</string>
+    <string name="lang_marathi_sub">Marathi (डिफॉल्ट)</string>
+    <string name="lang_hindi">हिन्दी</string>
+    <string name="lang_hindi_sub">Hindi</string>
+    <string name="lang_english">English</string>
+    <string name="lang_english_sub">इंग्रजी</string>
+
+    <!-- About Screen -->
+    <string name="about_title">अ‍ॅपबद्दल माहिती</string>
+    <string name="about_description">SPARDHA LIVE हे स्पर्धा परीक्षांच्या विद्यार्थ्यांसाठी तयार केलेले एक आधुनिक, वेगवान आणि विश्वासार्ह शिक्षण अ‍ॅप्लिकेशन आहे. ही आवृत्ती टप्पा १ (पायाभूत रचना) असून पुढील टप्प्यांमध्ये चाचण्या, अभ्यास साहित्य आणि विश्लेषण सुविधा टप्प्याटप्प्याने जोडल्या जातील.</string>
+    <string name="about_vision_title">आमचे ध्येय</string>
+    <string name="about_vision_body">प्रत्येक विद्यार्थ्यापर्यंत दर्जेदार स्पर्धा परीक्षा मार्गदर्शन सोप्या, स्वच्छ आणि आपल्या पसंतीच्या भाषेत पोहोचवणे.</string>
+    <string name="about_languages_title">उपलब्ध भाषा</string>
+    <string name="about_languages_body">मराठी (डिफॉल्ट), हिन्दी, English</string>
+    <string name="about_phase_label">विकास टप्पा</string>
+    <string name="about_phase_value">टप्पा १ — पायाभूत अ‍ॅप रचना</string>
+</resources>
