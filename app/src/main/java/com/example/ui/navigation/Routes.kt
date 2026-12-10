@@ -2,14 +2,14 @@ package com.example.ui.navigation
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Quiz
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -64,8 +64,8 @@ enum class BottomNavDestination(
   LEARN(
     route = LearnRoute,
     labelRes = R.string.nav_learn,
-    selectedIcon = Icons.Filled.MenuBook,
-    unselectedIcon = Icons.Outlined.MenuBook,
+    selectedIcon = Icons.AutoMirrored.Filled.MenuBook,
+    unselectedIcon = Icons.AutoMirrored.Outlined.MenuBook,
     testTag = "nav_learn",
   ),
   RANKING(
