@@ -42,6 +42,10 @@ class MainViewModelTest {
     override suspend fun updateLanguage(language: AppLanguage) {
       state.value = state.value.copy(language = language)
     }
+
+    override suspend fun updateSnoozedVersionCode(versionCode: Int) {
+      state.value = state.value.copy(snoozedUpdateVersionCode = versionCode)
+    }
   }
 
   @Before
@@ -99,6 +103,44 @@ class MainViewModelTest {
 
     assertEquals(ThemeMode.DARK, viewModel.uiState.value.preferences.themeMode)
     assertEquals(AppLanguage.ENGLISH, viewModel.uiState.value.preferences.language)
+
+    collectJob.cancel()
+  }
+
+  @Test
+  fun `available update shows and Update Later saves snoozed versionCode`() = runTest {
+    val repo = FakeUserPreferencesRepository()
+    val checker = object : com.example.data.update.AppUpdateChecker {
+      override suspend fun fetchLatestVersionManifest() =
+        com.example.domain.model.RemoteAppVersionManifest(
+          latestVersionCode = 5,
+          latestVersionName = "1.5",
+          apkDownloadUrl = "https://github.com/suryawanshisambhaji9011-sudo/-/releases/download/latest/app-debug.apk",
+          releaseNotesMr = "नवीन सुधारणा",
+          isForceUpdate = false,
+        )
+    }
+    val viewModel = MainViewModel(
+      observeUserPreferences = ObserveUserPreferencesUseCase(repo),
+      updateThemeModeUseCase = UpdateThemeModeUseCase(repo),
+      updateLanguageUseCase = UpdateLanguageUseCase(repo),
+      updateSnoozedVersionCodeUseCase = com.example.domain.usecase.UpdateSnoozedVersionCodeUseCase(repo),
+      appUpdateChecker = checker,
+      currentVersionCode = 2,
+    )
+
+    val collectJob = backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+      viewModel.uiState.collect {}
+    }
+    testDispatcher.scheduler.advanceUntilIdle()
+
+    assertEquals(5, viewModel.uiState.value.availableUpdate?.latestVersionCode)
+
+    viewModel.snoozeAvailableUpdate()
+    testDispatcher.scheduler.advanceUntilIdle()
+
+    assertEquals(null, viewModel.uiState.value.availableUpdate)
+    assertEquals(5, viewModel.uiState.value.preferences.snoozedUpdateVersionCode)
 
     collectJob.cancel()
   }

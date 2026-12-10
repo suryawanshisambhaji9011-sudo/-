@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.data.model.AppLanguage
@@ -24,6 +25,8 @@ interface UserPreferencesRepository {
   suspend fun updateThemeMode(themeMode: ThemeMode)
 
   suspend fun updateLanguage(language: AppLanguage)
+
+  suspend fun updateSnoozedVersionCode(versionCode: Int)
 }
 
 class DataStoreUserPreferencesRepository(
@@ -33,6 +36,7 @@ class DataStoreUserPreferencesRepository(
   private object Keys {
     val THEME_MODE = stringPreferencesKey("theme_mode")
     val APP_LANGUAGE = stringPreferencesKey("app_language")
+    val SNOOZED_UPDATE_VERSION_CODE = intPreferencesKey("snoozed_update_version_code")
   }
 
   override val userPreferencesFlow: Flow<UserPreferences> =
@@ -48,6 +52,7 @@ class DataStoreUserPreferencesRepository(
         UserPreferences(
           themeMode = ThemeMode.fromKey(prefs[Keys.THEME_MODE]),
           language = AppLanguage.fromCode(prefs[Keys.APP_LANGUAGE]),
+          snoozedUpdateVersionCode = prefs[Keys.SNOOZED_UPDATE_VERSION_CODE] ?: 0,
         )
       }
 
@@ -60,6 +65,12 @@ class DataStoreUserPreferencesRepository(
   override suspend fun updateLanguage(language: AppLanguage) {
     context.userPreferencesDataStore.edit { prefs ->
       prefs[Keys.APP_LANGUAGE] = language.code
+    }
+  }
+
+  override suspend fun updateSnoozedVersionCode(versionCode: Int) {
+    context.userPreferencesDataStore.edit { prefs ->
+      prefs[Keys.SNOOZED_UPDATE_VERSION_CODE] = versionCode
     }
   }
 }

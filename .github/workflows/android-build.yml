@@ -6,6 +6,9 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Build & Test SPARDHA LIVE
@@ -68,7 +71,7 @@ jobs:
         run: ${{ steps.gradle_cmd.outputs.cmd }} :app:compileDebugKotlin --no-daemon --stacktrace
 
       - name: Run core unit tests
-        run: ${{ steps.gradle_cmd.outputs.cmd }} :app:testDebugUnitTest --tests "com.example.ExampleUnitTest" --tests "com.example.MainViewModelTest" --no-daemon --stacktrace
+        run: ${{ steps.gradle_cmd.outputs.cmd }} :app:testDebugUnitTest --tests "com.example.ExampleUnitTest" --tests "com.example.MainViewModelTest" --tests "com.example.Phase2LogicTest" --tests "com.example.AppUpdateEvaluatorTest" --no-daemon --stacktrace
 
       - name: Run Robolectric UI tests
         continue-on-error: true
@@ -93,3 +96,17 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish APK to Latest GitHub Release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest app/build/outputs/apk/debug/app-debug.apk --clobber
+          else
+            gh release create latest app/build/outputs/apk/debug/app-debug.apk \
+              --title "SPARDHA LIVE Latest APK" \
+              --notes "Automated debug APK build from commit ${{ github.sha }}" \
+              --latest
+          fi

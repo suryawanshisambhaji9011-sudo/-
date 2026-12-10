@@ -55,6 +55,10 @@ class SpardhaUiTest {
     override suspend fun updateLanguage(language: AppLanguage) {
       prefs.value = prefs.value.copy(language = language)
     }
+
+    override suspend fun updateSnoozedVersionCode(versionCode: Int) {
+      prefs.value = prefs.value.copy(snoozedUpdateVersionCode = versionCode)
+    }
   }
 
   private class FakeSpardhaRepository : SpardhaRepository {
@@ -248,5 +252,41 @@ class SpardhaUiTest {
     composeTestRule.waitForIdle()
 
     composeTestRule.onNodeWithTag("admin_panel_screen").assertIsDisplayed()
+  }
+
+  @Test
+  fun `app update dialog displays update now and update later options`() {
+    val mainViewModel = createMainViewModel()
+    val examViewModel = createExamViewModel()
+    val updateInfo = com.example.domain.model.AppUpdateInfo(
+      latestVersionCode = 3,
+      latestVersionName = "1.2",
+      apkDownloadUrl = "https://github.com/suryawanshisambhaji9011-sudo/-/releases/download/latest/app-debug.apk",
+      releaseNotesMr = "नवीन सुधारणा",
+      releaseNotesHi = "नए सुधार",
+      releaseNotesEn = "New updates",
+      isForceUpdate = false,
+    )
+    composeTestRule.setContent {
+      SpardhaLiveTheme {
+        SpardhaApp(
+          viewModel = mainViewModel,
+          examViewModel = examViewModel,
+          uiState = MainUiState(
+            preferences = UserPreferences(),
+            isPreferencesLoaded = true,
+            isSplashFinished = true,
+            availableUpdate = updateInfo,
+          ),
+        )
+      }
+    }
+
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("app_update_dialog").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("update_now_button").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("update_later_button").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("update_later_button").performClick()
+    composeTestRule.waitForIdle()
   }
 }

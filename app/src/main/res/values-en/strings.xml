@@ -181,4 +181,16 @@
     <string name="admin_incomplete_badge">Incomplete</string>
     <string name="admin_no_drafts">No pending test papers to review.</string>
     <string name="admin_no_live">No live test papers published yet.</string>
+
+    <!-- In-App Update -->
+    <string name="update_dialog_title">New App Update Available!</string>
+    <string name="update_dialog_message">A newer version of SPARDHA LIVE is ready. Update now for the latest tests and improvements.</string>
+    <string name="update_version_badge">New Version: v%1$s</string>
+    <string name="update_whats_new">What\'s new:</string>
+    <string name="update_now_button">Update Now</string>
+    <string name="update_later_button">Update Later</string>
+    <string name="profile_check_updates">Check for Updates</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_up_to_date">Your app is already up to date (v%1$s).</string>
+    <string name="update_check_failed">Could not check for updates. Please check your internet connection.</string>
 </resources>

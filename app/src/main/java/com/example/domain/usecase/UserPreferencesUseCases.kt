@@ -23,3 +23,9 @@ class UpdateLanguageUseCase(
 ) {
   suspend operator fun invoke(language: AppLanguage) = repository.updateLanguage(language)
 }
+
+class UpdateSnoozedVersionCodeUseCase(
+  private val repository: UserPreferencesRepository,
+) {
+  suspend operator fun invoke(versionCode: Int) = repository.updateSnoozedVersionCode(versionCode)
+}

@@ -25,6 +25,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.example.domain.model.DashboardFeature
 import com.example.ui.components.AdminPinDialog
+import com.example.ui.components.AppUpdateDialog
 import com.example.ui.components.ComingSoonBottomSheet
 import com.example.ui.components.SpardhaBottomBar
 import com.example.ui.components.SpardhaNavigationRail
@@ -194,6 +195,10 @@ fun SpardhaApp(
               preferences = uiState.preferences,
               onOpenSettings = { navController.navigate(SettingsRoute) },
               onOpenAbout = { navController.navigate(AboutRoute) },
+              isCheckingForUpdate = uiState.isCheckingForUpdate,
+              updateCheckStatus = uiState.updateCheckStatus,
+              onCheckForUpdates = { viewModel.checkForUpdates(manual = true) },
+              onClearUpdateStatus = viewModel::clearUpdateCheckStatus,
             )
           }
 
@@ -317,6 +322,14 @@ fun SpardhaApp(
         showAdminPinDialog = false
         navController.navigate(AdminPanelRoute)
       },
+    )
+  }
+
+  uiState.availableUpdate?.let { updateInfo ->
+    AppUpdateDialog(
+      updateInfo = updateInfo,
+      language = currentLanguage,
+      onUpdateLater = viewModel::snoozeAvailableUpdate,
     )
   }
 

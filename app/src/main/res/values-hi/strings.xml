@@ -181,4 +181,16 @@
     <string name="admin_incomplete_badge">अपूर्ण प्रश्न</string>
     <string name="admin_no_drafts">समीक्षा के लिए कोई लंबित टेस्ट नहीं है।</string>
     <string name="admin_no_live">अभी कोई लाइव टेस्ट प्रकाशित नहीं है।</string>
+
+    <!-- In-App Update -->
+    <string name="update_dialog_title">नया ऐप अपडेट उपलब्ध है!</string>
+    <string name="update_dialog_message">SPARDHA LIVE का नया संस्करण उपलब्ध है। नए प्रश्नों और सुधारों के लिए कृपया अपडेट करें।</string>
+    <string name="update_version_badge">नया संस्करण: v%1$s</string>
+    <string name="update_whats_new">इस अपडेट में नया:</string>
+    <string name="update_now_button">अभी अपडेट करें</string>
+    <string name="update_later_button">बाद में अपडेट करें</string>
+    <string name="profile_check_updates">ऐप अपडेट जांचें</string>
+    <string name="update_checking">अपडेट जांचा जा रहा है…</string>
+    <string name="update_up_to_date">आपका ऐप पहले से ही नवीनतम संस्करण (v%1$s) पर है।</string>
+    <string name="update_check_failed">अपडेट की जांच नहीं हो सकी। कृपया इंटरनेट कनेक्शन जांचें।</string>
 </resources>

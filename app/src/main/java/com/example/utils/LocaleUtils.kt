@@ -17,4 +17,7 @@ fun Context.createLocalizedContext(language: AppLanguage): Context {
 object AppMetadata {
   val versionName: String
     get() = BuildConfig.VERSION_NAME
+
+  val versionCode: Int
+    get() = BuildConfig.VERSION_CODE
 }

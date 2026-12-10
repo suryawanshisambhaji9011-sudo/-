@@ -6,7 +6,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -24,6 +23,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowForwardIos
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -31,9 +31,13 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,6 +52,7 @@ import com.example.R
 import com.example.data.model.AppLanguage
 import com.example.data.model.ThemeMode
 import com.example.data.model.UserPreferences
+import com.example.domain.model.UpdateCheckStatus
 import com.example.ui.components.SpardhaTopBar
 import com.example.utils.AppMetadata
 
@@ -57,7 +62,29 @@ fun ProfileScreen(
   onOpenSettings: () -> Unit,
   onOpenAbout: () -> Unit,
   modifier: Modifier = Modifier,
+  isCheckingForUpdate: Boolean = false,
+  updateCheckStatus: UpdateCheckStatus = UpdateCheckStatus.NONE,
+  onCheckForUpdates: () -> Unit = {},
+  onClearUpdateStatus: () -> Unit = {},
 ) {
+  val snackbarHostState = remember { SnackbarHostState() }
+  val upToDateMessage = stringResource(id = R.string.update_up_to_date, AppMetadata.versionName)
+  val checkFailedMessage = stringResource(id = R.string.update_check_failed)
+
+  LaunchedEffect(updateCheckStatus) {
+    when (updateCheckStatus) {
+      UpdateCheckStatus.UP_TO_DATE -> {
+        snackbarHostState.showSnackbar(upToDateMessage)
+        onClearUpdateStatus()
+      }
+      UpdateCheckStatus.FAILED -> {
+        snackbarHostState.showSnackbar(checkFailedMessage)
+        onClearUpdateStatus()
+      }
+      UpdateCheckStatus.NONE -> Unit
+    }
+  }
+
   val currentLanguageLabel = when (preferences.language) {
     AppLanguage.MARATHI -> stringResource(id = R.string.lang_marathi)
     AppLanguage.HINDI -> stringResource(id = R.string.lang_hindi)
@@ -80,6 +107,7 @@ fun ProfileScreen(
         onSettingsClick = onOpenSettings,
       )
     },
+    snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
     containerColor = MaterialTheme.colorScheme.background,
   ) { innerPadding ->
     Box(
@@ -177,6 +205,18 @@ fun ProfileScreen(
               value = currentThemeLabel,
               testTag = "profile_theme_row",
               onClick = onOpenSettings,
+            )
+            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+            ProfileActionRow(
+              icon = Icons.Outlined.SystemUpdate,
+              title = stringResource(id = R.string.profile_check_updates),
+              value = if (isCheckingForUpdate) {
+                stringResource(id = R.string.update_checking)
+              } else {
+                "v${AppMetadata.versionName}"
+              },
+              testTag = "profile_check_updates_row",
+              onClick = onCheckForUpdates,
             )
             HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
             ProfileActionRow(
