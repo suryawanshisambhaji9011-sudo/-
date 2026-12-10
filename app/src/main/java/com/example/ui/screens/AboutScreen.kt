@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,6 +22,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -30,13 +33,21 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.ui.components.SpardhaBrandEmblem
 import com.example.ui.components.SpardhaTopBar
+import com.example.ui.components.rememberMultiTapTrigger
 import com.example.utils.AppMetadata
 
 @Composable
 fun AboutScreen(
   onBackClick: () -> Unit,
+  onAdminLogoTriggered: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
+  val onLogoTap = rememberMultiTapTrigger(
+    requiredTaps = 5,
+    windowMillis = 3_000L,
+    onTriggered = onAdminLogoTriggered,
+  )
+
   Scaffold(
     modifier = modifier
       .fillMaxSize()
@@ -76,7 +87,18 @@ fun AboutScreen(
               horizontalAlignment = Alignment.CenterHorizontally,
               verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-              SpardhaBrandEmblem(size = 76.dp, cornerRadius = 18.dp, showBorder = false)
+              SpardhaBrandEmblem(
+                size = 76.dp,
+                cornerRadius = 18.dp,
+                showBorder = false,
+                modifier = Modifier
+                  .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onLogoTap,
+                  )
+                  .testTag("about_logo_admin_trigger"),
+              )
               Text(
                 text = stringResource(id = R.string.app_name),
                 style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),

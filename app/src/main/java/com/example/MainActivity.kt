@@ -11,9 +11,12 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.data.local.SpardhaDatabase
 import com.example.data.preferences.DataStoreUserPreferencesRepository
+import com.example.data.repository.RoomSpardhaRepository
 import com.example.ui.navigation.SpardhaApp
 import com.example.ui.theme.SpardhaLiveTheme
+import com.example.ui.viewmodel.ExamContentViewModel
 import com.example.ui.viewmodel.MainViewModel
 import com.example.utils.createLocalizedContext
 
@@ -22,11 +25,16 @@ class MainActivity : ComponentActivity() {
     super.onCreate(savedInstanceState)
     enableEdgeToEdge()
 
-    val repository = DataStoreUserPreferencesRepository(applicationContext)
-    val factory = MainViewModel.Factory(repository)
+    val preferencesRepository = DataStoreUserPreferencesRepository(applicationContext)
+    val mainFactory = MainViewModel.Factory(preferencesRepository)
+
+    val database = SpardhaDatabase.getInstance(applicationContext)
+    val examRepository = RoomSpardhaRepository(database)
+    val examFactory = ExamContentViewModel.Factory(examRepository)
 
     setContent {
-      val mainViewModel: MainViewModel = viewModel(factory = factory)
+      val mainViewModel: MainViewModel = viewModel(factory = mainFactory)
+      val examViewModel: ExamContentViewModel = viewModel(factory = examFactory)
       val uiState by mainViewModel.uiState.collectAsStateWithLifecycle()
 
       val baseContext = this@MainActivity
@@ -45,6 +53,7 @@ class MainActivity : ComponentActivity() {
         ) {
           SpardhaApp(
             viewModel = mainViewModel,
+            examViewModel = examViewModel,
             uiState = uiState,
           )
         }

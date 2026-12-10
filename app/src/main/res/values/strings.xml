@@ -6,7 +6,7 @@
     <string name="nav_home">मुख्यपृष्ठ</string>
     <string name="nav_tests">चाचण्या</string>
     <string name="nav_learn">अभ्यास</string>
-    <string name="nav_ranking">क्रमवारी</string>
+    <string name="nav_ranking">प्रगती</string>
     <string name="nav_profile">प्रोफाइल</string>
     <string name="cd_back">मागे जा</string>
     <string name="cd_settings">सेटिंग्ज उघडा</string>
@@ -21,43 +21,92 @@
     <string name="welcome_subtitle">स्पर्धा परीक्षेच्या यशस्वी प्रवासासाठी सज्ज व्हा.</string>
     <string name="student_name_placeholder">विद्यार्थी नाव (नियोजित)</string>
     <string name="student_id_placeholder">विद्यार्थी आयडी: SL-0000</string>
-    <string name="phase_badge">टप्पा १ • पायाभूत आवृत्ती</string>
+    <string name="phase_badge">टप्पा २ • विषय व २० गुण चाचणी</string>
     <string name="section_explore_title">प्रमुख विभाग</string>
     <string name="coming_soon_badge">लवकरच</string>
+    <string name="active_badge">उपलब्ध</string>
     <string name="coming_soon_message">ही सुविधा लवकरच उपलब्ध होईल.</string>
     <string name="coming_soon_subtext">हा विभाग पुढील विकास टप्प्यात सक्रिय केला जाईल. स्पर्धा लाईव्हच्या नवीन अद्यतनांसाठी संपर्कात राहा.</string>
     <string name="action_ok">ठीक आहे</string>
+    <string name="action_cancel">रद्द करा</string>
+    <string name="action_save">जतन करा</string>
+    <string name="action_delete">हटवा</string>
+    <string name="action_edit">संपादित करा</string>
 
     <!-- Dashboard Feature Cards -->
     <string name="feature_live_test_title">लाइव्ह चाचणी</string>
-    <string name="feature_live_test_desc">वेळापत्रकानुसार थेट सराव परीक्षा</string>
+    <string name="feature_live_test_desc">अधिकृत २० गुणांच्या थेट सराव परीक्षा</string>
     <string name="feature_practice_test_title">सराव चाचणी</string>
-    <string name="feature_practice_test_desc">विषय व घटकनिहाय प्रश्नसराव</string>
+    <string name="feature_practice_test_desc">विषय व घटकनिहाय २० गुणांचा प्रश्नसराव</string>
     <string name="feature_subject_study_title">विषयनिहाय अभ्यास</string>
-    <string name="feature_subject_study_desc">संरचित नोट्स आणि अभ्यास साहित्य</string>
+    <string name="feature_subject_study_desc">संरचित नोट्स, महत्त्वाचे मुद्दे व चाचणी</string>
     <string name="feature_current_affairs_title">चालू घडामोडी</string>
-    <string name="feature_current_affairs_desc">दैनिक व साप्ताहिक महत्त्वाच्या घडामोडी</string>
+    <string name="feature_current_affairs_desc">महत्त्वाच्या घडामोडी व अभ्यास साहित्य</string>
     <string name="feature_ai_learning_title">AI शिक्षण</string>
     <string name="feature_ai_learning_desc">स्मार्ट मार्गदर्शन व शंका निरसन</string>
     <string name="feature_leaderboard_title">गुणवत्ता यादी</string>
-    <string name="feature_leaderboard_desc">राज्यस्तरीय गुण व क्रमवारी</string>
+    <string name="feature_leaderboard_desc">राज्यस्तरीय क्रमवारी (पुढील टप्पा)</string>
     <string name="feature_my_progress_title">माझी प्रगती</string>
-    <string name="feature_my_progress_desc">तयारीचा आढावा आणि विश्लेषण</string>
-
-    <!-- Tests Screen -->
-    <string name="tests_subtitle">थेट आणि सराव चाचणी विभाग येथे उपलब्ध होतील.</string>
-    <string name="tests_placeholder_note">चाचणी प्रणाली पुढील टप्प्यात कार्यान्वित केली जाईल.</string>
+    <string name="feature_my_progress_desc">सोडवलेल्या चाचण्या व विषयनिहाय गुण</string>
     <string name="feature_pyq_title">मागील प्रश्नपत्रिका</string>
     <string name="feature_pyq_desc">स्पर्धा परीक्षांच्या मागील प्रश्नपत्रिकांचा संग्रह</string>
 
-    <!-- Learn Screen -->
-    <string name="learn_subtitle">अभ्यासक्रम, नोट्स आणि स्मार्ट शिक्षण साधने.</string>
-    <string name="learn_placeholder_note">अभ्यास साहित्य पुढील टप्प्यात उपलब्ध केले जाईल.</string>
+    <!-- Subject-wise Study & Detail -->
+    <string name="learn_subtitle">तुमचा विषय निवडा, अभ्यास नोट्स वाचा आणि २० गुणांची चाचणी सोडवा.</string>
+    <string name="subject_live_tests_count">%1$d थेट चाचण्या उपलब्ध</string>
+    <string name="subject_no_live_tests">या विषयाची चाचणी सध्या अ‍ॅडमिन तपासणीत आहे.</string>
+    <string name="subject_notes_title">महत्त्वाचे मुद्दे आणि अभ्यास सारांश</string>
+    <string name="subject_tests_section_title">या विषयाच्या चाचण्या</string>
+    <string name="start_test_button">चाचणी सुरू करा</string>
 
-    <!-- Ranking Screen -->
-    <string name="ranking_subtitle">गुणवत्ता यादी आणि वैयक्तिक प्रगती अहवाल.</string>
-    <string name="ranking_empty_title">क्रमवारी विभाग नियोजित आहे</string>
-    <string name="ranking_empty_desc">ही सुविधा लवकरच उपलब्ध होईल. चाचण्या सुरू झाल्यावर तुमची क्रमवारी आणि प्रगती येथे दिसेल.</string>
+    <!-- Tests Screen & Attempt -->
+    <string name="tests_subtitle">अ‍ॅडमिनने मंजूर केलेल्या सर्व २० गुणांच्या थेट चाचण्या येथे दिसतात.</string>
+    <string name="tests_all_subjects">सर्व विषय</string>
+    <string name="tests_empty_title">सध्या कोणतीही थेट चाचणी उपलब्ध नाही</string>
+    <string name="tests_empty_desc">अ‍ॅडमिनने प्रश्न तपासून मंजुरी दिल्यानंतर चाचण्या येथे थेट दिसतील.</string>
+    <string name="test_meta_format">%1$d प्रश्न • %2$d गुण • %3$d मिनिटे</string>
+    <string name="test_question_progress">प्रश्न %1$d / %2$d</string>
+    <string name="test_marks_chip">%1$d गुण</string>
+    <string name="test_palette_title">प्रश्न पॅलेट</string>
+    <string name="test_prev_button">मागील</string>
+    <string name="test_next_button">पुढील</string>
+    <string name="test_submit_button">चाचणी सबमिट करा</string>
+    <string name="test_submit_confirm_title">चाचणी पूर्ण करायची का?</string>
+    <string name="test_submit_confirm_body">तुम्ही %1$d पैकी %2$d प्रश्नांची उत्तरे निवडली आहेत. सबमिट केल्यानंतर तुमचा निकाल लगेच दिसेल.</string>
+    <string name="test_time_up_title">वेळ संपला!</string>
+    <string name="test_answered_label">सोडवलेले</string>
+    <string name="test_unanswered_label">बाकी</string>
+    <string name="test_exit_confirm_title">चाचणीतून बाहेर पडायचे का?</string>
+    <string name="test_exit_confirm_body">तुमची सध्याची उत्तरे जतन होणार नाहीत.</string>
+    <string name="test_exit_confirm_yes">बाहेर पडा</string>
+
+    <!-- Result & Review -->
+    <string name="result_title">चाचणी निकाल</string>
+    <string name="result_score_format">%1$d / %2$d</string>
+    <string name="result_percentage_format">%1$d%% गुण</string>
+    <string name="result_correct_label">बरोबर</string>
+    <string name="result_wrong_label">चूक</string>
+    <string name="result_skipped_label">सोडलेले</string>
+    <string name="result_time_taken">घेतलेला वेळ: %1$s</string>
+    <string name="result_review_title">प्रश्नांचे स्पष्टीकरण व उत्तरपत्रिका</string>
+    <string name="result_your_answer">तुमचे उत्तर: %1$s</string>
+    <string name="result_not_answered">तुमचे उत्तर: अनुत्तरित</string>
+    <string name="result_correct_answer">बरोबर उत्तर: %1$s</string>
+    <string name="result_explanation_label">स्पष्टीकरण:</string>
+    <string name="result_back_to_tests">चाचण्यांकडे परत जा</string>
+
+    <!-- Ranking / Progress Screen -->
+    <string name="ranking_subtitle">तुमच्या सोडवलेल्या चाचण्या, विषयनिहाय प्रगती आणि सर्वोत्तम गुण.</string>
+    <string name="progress_summary_title">एकूण तयारीचा आढावा</string>
+    <string name="progress_attempts_count">सोडवलेल्या चाचण्या</string>
+    <string name="progress_best_score">सर्वोत्तम गुण</string>
+    <string name="progress_avg_accuracy">सरासरी अचूकता</string>
+    <string name="progress_subject_breakdown">विषयनिहाय प्रगती</string>
+    <string name="progress_recent_attempts">अलीकडील चाचणी नोंदी</string>
+    <string name="progress_empty_title">अद्याप कोणतीही चाचणी सोडवलेली नाही</string>
+    <string name="progress_empty_desc">कोणत्याही विषयाची २० गुणांची चाचणी सोडवल्यानंतर तुमचा इतिहास आणि प्रगती येथे दिसेल.</string>
+    <string name="progress_not_attempted_yet">अद्याप प्रयत्न नाही</string>
+    <string name="progress_tap_to_review">निकाल पाहण्यासाठी टॅप करा</string>
 
     <!-- Profile Screen -->
     <string name="profile_header_title">विद्यार्थी प्रोफाइल</string>
@@ -88,11 +137,48 @@
 
     <!-- About Screen -->
     <string name="about_title">अ‍ॅपबद्दल माहिती</string>
-    <string name="about_description">SPARDHA LIVE हे स्पर्धा परीक्षांच्या विद्यार्थ्यांसाठी तयार केलेले एक आधुनिक, वेगवान आणि विश्वासार्ह शिक्षण अ‍ॅप्लिकेशन आहे. ही आवृत्ती टप्पा १ (पायाभूत रचना) असून पुढील टप्प्यांमध्ये चाचण्या, अभ्यास साहित्य आणि विश्लेषण सुविधा टप्प्याटप्प्याने जोडल्या जातील.</string>
+    <string name="about_description">SPARDHA LIVE हे स्पर्धा परीक्षांच्या विद्यार्थ्यांसाठी तयार केलेले एक आधुनिक, वेगवान आणि विश्वासार्ह शिक्षण अ‍ॅप्लिकेशन आहे. टप्पा २ मध्ये विषयनिहाय अभ्यास नोट्स, प्रत्येक विषयाची २० गुणांची चाचणी, आणि अ‍ॅडमिन प्रश्न तपासणी व मंजुरी प्रणाली समाविष्ट आहे.</string>
     <string name="about_vision_title">आमचे ध्येय</string>
     <string name="about_vision_body">प्रत्येक विद्यार्थ्यापर्यंत दर्जेदार स्पर्धा परीक्षा मार्गदर्शन सोप्या, स्वच्छ आणि आपल्या पसंतीच्या भाषेत पोहोचवणे.</string>
     <string name="about_languages_title">उपलब्ध भाषा</string>
     <string name="about_languages_body">मराठी (डिफॉल्ट), हिन्दी, English</string>
     <string name="about_phase_label">विकास टप्पा</string>
-    <string name="about_phase_value">टप्पा १ — पायाभूत अ‍ॅप रचना</string>
+    <string name="about_phase_value">टप्पा २ — विषय अभ्यास, २० गुण चाचण्या आणि अ‍ॅडमिन पॅनेल</string>
+
+    <!-- Hidden Admin Panel & Question Editor -->
+    <string name="admin_pin_title">अ‍ॅडमिन पडताळणी</string>
+    <string name="admin_pin_subtitle">अ‍ॅडमिन पॅनेल उघडण्यासाठी ४-अंकी पिन प्रविष्ट करा.</string>
+    <string name="admin_pin_error">चुकीचा पिन! कृपया पुन्हा प्रयत्न करा.</string>
+    <string name="admin_pin_clear">साफ करा</string>
+    <string name="admin_panel_title">अ‍ॅडमिन पॅनेल</string>
+    <string name="admin_tab_draft">तपासणी बाकी (%1$d)</string>
+    <string name="admin_tab_live">थेट / मंजूर (%1$d)</string>
+    <string name="admin_stat_subjects">एकूण विषय</string>
+    <string name="admin_stat_drafts">प्रलंबित चाचण्या</string>
+    <string name="admin_stat_live">थेट चाचण्या</string>
+    <string name="admin_add_subject">नवीन विषय जोडा</string>
+    <string name="admin_edit_subject">विषय संपादित करा</string>
+    <string name="admin_subject_name_mr">विषयाचे नाव (मराठी)</string>
+    <string name="admin_subject_name_hi">विषयाचे नाव (हिन्दी)</string>
+    <string name="admin_subject_name_en">विषयाचे नाव (English)</string>
+    <string name="admin_subject_desc">थोडक्यात वर्णन</string>
+    <string name="admin_subject_notes">अभ्यास नोट्स / महत्त्वाचे मुद्दे</string>
+    <string name="admin_status_draft">मसुदा (Draft)</string>
+    <string name="admin_status_live">थेट (Live)</string>
+    <string name="admin_review_edit_button">प्रश्न तपासा / दुरुस्त करा</string>
+    <string name="admin_editor_title">प्रश्न तपासणी व दुरुस्ती</string>
+    <string name="admin_marks_validation">गुण तपासणी: %1$d / 20 गुण (%2$d प्रश्न)</string>
+    <string name="admin_validation_ok">सर्व प्रश्न व उत्तरे तांत्रिकदृष्ट्या अचूक आहेत — मंजुरीसाठी सज्ज!</string>
+    <string name="admin_validation_incomplete">कृपया सर्व २० प्रश्न व ४ पर्याय पूर्ण करा आणि योग्य उत्तर तपासा.</string>
+    <string name="admin_add_question">नवीन प्रश्न जोडा</string>
+    <string name="admin_edit_question">प्रश्न दुरुस्त करा</string>
+    <string name="admin_question_label">प्रश्न मजकूर</string>
+    <string name="admin_option_label">पर्याय %1$s</string>
+    <string name="admin_correct_option_label">बरोबर पर्याय निवडा</string>
+    <string name="admin_explanation_label">स्पष्टीकरण (ऐच्छिक)</string>
+    <string name="admin_approve_publish">मंजूर करा आणि थेट (Live) प्रकाशित करा</string>
+    <string name="admin_unpublish_draft">मसुद्यात परत पाठवा (Draft)</string>
+    <string name="admin_incomplete_badge">अपूर्ण प्रश्न</string>
+    <string name="admin_no_drafts">सध्या तपासणीसाठी कोणतीही प्रलंबित चाचणी नाही.</string>
+    <string name="admin_no_live">अद्याप कोणतीही थेट चाचणी प्रकाशित नाही.</string>
 </resources>

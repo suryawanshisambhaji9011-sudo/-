@@ -40,6 +40,21 @@ data object SettingsRoute
 @Serializable
 data object AboutRoute
 
+@Serializable
+data class SubjectDetailRoute(val subjectId: Long)
+
+@Serializable
+data class TestAttemptRoute(val testPaperId: Long)
+
+@Serializable
+data class TestResultRoute(val attemptId: Long)
+
+@Serializable
+data object AdminPanelRoute
+
+@Serializable
+data class AdminTestEditorRoute(val testPaperId: Long)
+
 enum class BottomNavDestination(
   val route: Any,
   @StringRes val labelRes: Int,

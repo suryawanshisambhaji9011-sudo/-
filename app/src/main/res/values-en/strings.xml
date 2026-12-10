@@ -6,7 +6,7 @@
     <string name="nav_home">Home</string>
     <string name="nav_tests">Tests</string>
     <string name="nav_learn">Learn</string>
-    <string name="nav_ranking">Ranking</string>
+    <string name="nav_ranking">Progress</string>
     <string name="nav_profile">Profile</string>
     <string name="cd_back">Go back</string>
     <string name="cd_settings">Open settings</string>
@@ -21,43 +21,92 @@
     <string name="welcome_subtitle">Prepare smartly for your competitive exam journey.</string>
     <string name="student_name_placeholder">Student Name (Placeholder)</string>
     <string name="student_id_placeholder">Student ID: SL-0000</string>
-    <string name="phase_badge">Phase 1 • Foundation</string>
+    <string name="phase_badge">Phase 2 • Subjects &amp; 20-Mark Tests</string>
     <string name="section_explore_title">Explore Modules</string>
     <string name="coming_soon_badge">Soon</string>
+    <string name="active_badge">Active</string>
     <string name="coming_soon_message">This feature will be available soon.</string>
     <string name="coming_soon_subtext">This section will be activated in an upcoming development phase. Stay tuned for SPARDHA LIVE updates.</string>
     <string name="action_ok">Got it</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
 
     <!-- Dashboard Feature Cards -->
     <string name="feature_live_test_title">Live Test</string>
-    <string name="feature_live_test_desc">Scheduled live exam sessions</string>
+    <string name="feature_live_test_desc">Approved 20-mark competitive exam sessions</string>
     <string name="feature_practice_test_title">Practice Test</string>
-    <string name="feature_practice_test_desc">Subject and topic-wise practice</string>
+    <string name="feature_practice_test_desc">Subject-wise 20-mark MCQ practice</string>
     <string name="feature_subject_study_title">Subject-wise Study</string>
-    <string name="feature_subject_study_desc">Structured notes and study material</string>
+    <string name="feature_subject_study_desc">Structured notes, key points &amp; tests</string>
     <string name="feature_current_affairs_title">Current Affairs</string>
-    <string name="feature_current_affairs_desc">Daily and weekly key updates</string>
+    <string name="feature_current_affairs_desc">Important updates and study material</string>
     <string name="feature_ai_learning_title">AI Learning</string>
     <string name="feature_ai_learning_desc">Smart guidance and doubt support</string>
     <string name="feature_leaderboard_title">Leaderboard</string>
-    <string name="feature_leaderboard_desc">State-level scores and rankings</string>
+    <string name="feature_leaderboard_desc">State-level rankings (Next phase)</string>
     <string name="feature_my_progress_title">My Progress</string>
-    <string name="feature_my_progress_desc">Preparation overview and insights</string>
-
-    <!-- Tests Screen -->
-    <string name="tests_subtitle">Live and practice test modules will appear here.</string>
-    <string name="tests_placeholder_note">The examination system will be enabled in a future phase.</string>
+    <string name="feature_my_progress_desc">Attempted tests and subject-wise scores</string>
     <string name="feature_pyq_title">Previous Papers</string>
     <string name="feature_pyq_desc">Archive of previous competitive exam papers</string>
 
-    <!-- Learn Screen -->
-    <string name="learn_subtitle">Curriculum, study notes, and smart learning tools.</string>
-    <string name="learn_placeholder_note">Study modules will be made available in upcoming phases.</string>
+    <!-- Subject-wise Study & Detail -->
+    <string name="learn_subtitle">Choose a subject, read key study notes, and launch its 20-mark test.</string>
+    <string name="subject_live_tests_count">%1$d live tests available</string>
+    <string name="subject_no_live_tests">Test for this subject is under admin review.</string>
+    <string name="subject_notes_title">Key Topics &amp; Study Summary</string>
+    <string name="subject_tests_section_title">Tests for this Subject</string>
+    <string name="start_test_button">Start Test</string>
 
-    <!-- Ranking Screen -->
-    <string name="ranking_subtitle">Leaderboard standings and personal progress reports.</string>
-    <string name="ranking_empty_title">Ranking Module Planned</string>
-    <string name="ranking_empty_desc">This feature will be available soon. Once tests begin, your rank and progress will appear here.</string>
+    <!-- Tests Screen & Attempt -->
+    <string name="tests_subtitle">All 20-mark tests verified and approved by Admin appear live here.</string>
+    <string name="tests_all_subjects">All Subjects</string>
+    <string name="tests_empty_title">No live tests available right now</string>
+    <string name="tests_empty_desc">Tests appear here only after the admin verifies all questions and approves them.</string>
+    <string name="test_meta_format">%1$d Questions • %2$d Marks • %3$d Min</string>
+    <string name="test_question_progress">Question %1$d / %2$d</string>
+    <string name="test_marks_chip">%1$d Marks</string>
+    <string name="test_palette_title">Question Palette</string>
+    <string name="test_prev_button">Previous</string>
+    <string name="test_next_button">Next</string>
+    <string name="test_submit_button">Submit Test</string>
+    <string name="test_submit_confirm_title">Submit Test?</string>
+    <string name="test_submit_confirm_body">You have answered %2$d out of %1$d questions. Your score will be calculated immediately.</string>
+    <string name="test_time_up_title">Time is up!</string>
+    <string name="test_answered_label">Answered</string>
+    <string name="test_unanswered_label">Unanswered</string>
+    <string name="test_exit_confirm_title">Exit Test?</string>
+    <string name="test_exit_confirm_body">Your current selected answers will not be saved.</string>
+    <string name="test_exit_confirm_yes">Exit</string>
+
+    <!-- Result & Review -->
+    <string name="result_title">Test Result</string>
+    <string name="result_score_format">%1$d / %2$d</string>
+    <string name="result_percentage_format">%1$d%% Score</string>
+    <string name="result_correct_label">Correct</string>
+    <string name="result_wrong_label">Wrong</string>
+    <string name="result_skipped_label">Skipped</string>
+    <string name="result_time_taken">Time taken: %1$s</string>
+    <string name="result_review_title">Question-by-Question Solution Review</string>
+    <string name="result_your_answer">Your answer: %1$s</string>
+    <string name="result_not_answered">Your answer: Skipped</string>
+    <string name="result_correct_answer">Correct answer: %1$s</string>
+    <string name="result_explanation_label">Explanation:</string>
+    <string name="result_back_to_tests">Back to Tests</string>
+
+    <!-- Ranking / Progress Screen -->
+    <string name="ranking_subtitle">Your local test attempt history and subject-wise progress.</string>
+    <string name="progress_summary_title">Overall Preparation Summary</string>
+    <string name="progress_attempts_count">Tests Taken</string>
+    <string name="progress_best_score">Best Score</string>
+    <string name="progress_avg_accuracy">Avg Accuracy</string>
+    <string name="progress_subject_breakdown">Subject-wise Progress</string>
+    <string name="progress_recent_attempts">Recent Test Attempts</string>
+    <string name="progress_empty_title">No tests attempted yet</string>
+    <string name="progress_empty_desc">Complete any subject\'s 20-mark test to see your attempt history and subject progress here.</string>
+    <string name="progress_not_attempted_yet">Not attempted yet</string>
+    <string name="progress_tap_to_review">Tap to review answers</string>
 
     <!-- Profile Screen -->
     <string name="profile_header_title">Student Profile</string>
@@ -88,11 +137,48 @@
 
     <!-- About Screen -->
     <string name="about_title">About Application</string>
-    <string name="about_description">SPARDHA LIVE is a modern, fast, and reliable learning application built for competitive exam aspirants. This is Phase 1 (Foundation Architecture); live tests, study resources, and analytics will be added incrementally in upcoming phases.</string>
+    <string name="about_description">SPARDHA LIVE is a modern, fast, and reliable learning application built for competitive exam aspirants. Phase 2 introduces Subject-wise Study notes, 20-mark tests per subject, and an Admin Question Review &amp; Approval system.</string>
     <string name="about_vision_title">Our Vision</string>
     <string name="about_vision_body">Delivering high-quality competitive exam guidance to every student in a clean, accessible experience in their preferred language.</string>
     <string name="about_languages_title">Supported Languages</string>
     <string name="about_languages_body">Marathi (Default), Hindi, English</string>
     <string name="about_phase_label">Project Phase</string>
-    <string name="about_phase_value">Phase 1 — Foundation Architecture</string>
+    <string name="about_phase_value">Phase 2 — Subject Study, 20-Mark Tests &amp; Admin Panel</string>
+
+    <!-- Hidden Admin Panel & Question Editor -->
+    <string name="admin_pin_title">Admin Verification</string>
+    <string name="admin_pin_subtitle">Enter the 4-digit PIN to open the Admin Panel.</string>
+    <string name="admin_pin_error">Incorrect PIN! Please try again.</string>
+    <string name="admin_pin_clear">Clear</string>
+    <string name="admin_panel_title">Admin Panel</string>
+    <string name="admin_tab_draft">Pending Review (%1$d)</string>
+    <string name="admin_tab_live">Live / Approved (%1$d)</string>
+    <string name="admin_stat_subjects">Subjects</string>
+    <string name="admin_stat_drafts">Pending Tests</string>
+    <string name="admin_stat_live">Live Tests</string>
+    <string name="admin_add_subject">Add Subject</string>
+    <string name="admin_edit_subject">Edit Subject</string>
+    <string name="admin_subject_name_mr">Subject Name (Marathi)</string>
+    <string name="admin_subject_name_hi">Subject Name (Hindi)</string>
+    <string name="admin_subject_name_en">Subject Name (English)</string>
+    <string name="admin_subject_desc">Short Description</string>
+    <string name="admin_subject_notes">Study Notes / Key Topics</string>
+    <string name="admin_status_draft">Draft</string>
+    <string name="admin_status_live">Live</string>
+    <string name="admin_review_edit_button">Review &amp; Fix Questions</string>
+    <string name="admin_editor_title">Question Audit &amp; Editor</string>
+    <string name="admin_marks_validation">Marks Check: %1$d / 20 Marks (%2$d Questions)</string>
+    <string name="admin_validation_ok">All questions and options look valid — ready to approve &amp; publish!</string>
+    <string name="admin_validation_incomplete">Ensure 20 marks total, all 4 options filled, and a valid correct option.</string>
+    <string name="admin_add_question">Add Question</string>
+    <string name="admin_edit_question">Edit Question</string>
+    <string name="admin_question_label">Question Text</string>
+    <string name="admin_option_label">Option %1$s</string>
+    <string name="admin_correct_option_label">Select Correct Option</string>
+    <string name="admin_explanation_label">Explanation (Optional)</string>
+    <string name="admin_approve_publish">Approve &amp; Publish Live</string>
+    <string name="admin_unpublish_draft">Unpublish to Draft</string>
+    <string name="admin_incomplete_badge">Incomplete</string>
+    <string name="admin_no_drafts">No pending test papers to review.</string>
+    <string name="admin_no_live">No live test papers published yet.</string>
 </resources>

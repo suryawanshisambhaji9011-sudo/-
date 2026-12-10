@@ -35,6 +35,7 @@ fun FeatureCard(
   feature: DashboardFeature,
   onClick: (DashboardFeature) -> Unit,
   modifier: Modifier = Modifier,
+  isComingSoon: Boolean = false,
 ) {
   val presentation = feature.toPresentation()
 
@@ -88,7 +89,11 @@ fun FeatureCard(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f, fill = false),
           )
-          ComingSoonBadge()
+          if (isComingSoon) {
+            ComingSoonBadge()
+          } else {
+            ActiveBadge()
+          }
         }
         Spacer(modifier = Modifier.height(3.dp))
         Text(
@@ -107,6 +112,22 @@ fun FeatureCard(
         modifier = Modifier.size(16.dp),
       )
     }
+  }
+}
+
+@Composable
+fun ActiveBadge(modifier: Modifier = Modifier) {
+  Surface(
+    modifier = modifier,
+    shape = RoundedCornerShape(50),
+    color = MaterialTheme.colorScheme.primaryContainer,
+  ) {
+    Text(
+      text = stringResource(id = R.string.active_badge),
+      style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+      color = MaterialTheme.colorScheme.onPrimaryContainer,
+      modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+    )
   }
 }
 

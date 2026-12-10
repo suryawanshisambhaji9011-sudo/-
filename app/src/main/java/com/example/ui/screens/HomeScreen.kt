@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -30,6 +31,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,6 +48,7 @@ import com.example.R
 import com.example.domain.model.DashboardFeature
 import com.example.ui.components.FeatureCard
 import com.example.ui.components.SpardhaBrandEmblem
+import com.example.ui.components.rememberMultiTapTrigger
 import com.example.ui.theme.SpardhaDeepRoyal
 import com.example.ui.theme.SpardhaPrimaryBlue
 
@@ -54,9 +57,14 @@ private val HomeDashboardFeatures = listOf(
   DashboardFeature.PRACTICE_TEST,
   DashboardFeature.SUBJECT_STUDY,
   DashboardFeature.CURRENT_AFFAIRS,
+  DashboardFeature.MY_PROGRESS,
   DashboardFeature.AI_LEARNING,
   DashboardFeature.LEADERBOARD,
-  DashboardFeature.MY_PROGRESS,
+)
+
+private val ComingSoonFeatures = setOf(
+  DashboardFeature.AI_LEARNING,
+  DashboardFeature.LEADERBOARD,
 )
 
 @Composable
@@ -64,6 +72,7 @@ fun HomeScreen(
   onFeatureClick: (DashboardFeature) -> Unit,
   onProfileClick: () -> Unit,
   onSettingsClick: () -> Unit,
+  onAdminLogoTriggered: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   BoxWithConstraints(
@@ -88,6 +97,7 @@ fun HomeScreen(
           HomeHeroCard(
             onProfileClick = onProfileClick,
             onSettingsClick = onSettingsClick,
+            onAdminLogoTriggered = onAdminLogoTriggered,
             modifier = Modifier.widthIn(max = 840.dp),
           )
         }
@@ -142,12 +152,14 @@ fun HomeScreen(
             ) {
               FeatureCard(
                 feature = pair[0],
+                isComingSoon = pair[0] in ComingSoonFeatures,
                 onClick = onFeatureClick,
                 modifier = Modifier.weight(1f),
               )
               if (pair.size > 1) {
                 FeatureCard(
                   feature = pair[1],
+                  isComingSoon = pair[1] in ComingSoonFeatures,
                   onClick = onFeatureClick,
                   modifier = Modifier.weight(1f),
                 )
@@ -159,8 +171,10 @@ fun HomeScreen(
         }
       } else {
         items(HomeDashboardFeatures.size, key = { index -> HomeDashboardFeatures[index].name }) { idx ->
+          val feature = HomeDashboardFeatures[idx]
           FeatureCard(
-            feature = HomeDashboardFeatures[idx],
+            feature = feature,
+            isComingSoon = feature in ComingSoonFeatures,
             onClick = onFeatureClick,
           )
         }
@@ -177,8 +191,15 @@ fun HomeScreen(
 private fun HomeHeroCard(
   onProfileClick: () -> Unit,
   onSettingsClick: () -> Unit,
+  onAdminLogoTriggered: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
+  val onLogoTap = rememberMultiTapTrigger(
+    requiredTaps = 5,
+    windowMillis = 3_000L,
+    onTriggered = onAdminLogoTriggered,
+  )
+
   Card(
     modifier = modifier.fillMaxWidth(),
     shape = MaterialTheme.shapes.large,
@@ -221,7 +242,17 @@ private fun HomeHeroCard(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.weight(1f),
           ) {
-            SpardhaBrandEmblem(size = 46.dp, cornerRadius = 12.dp)
+            SpardhaBrandEmblem(
+              size = 48.dp,
+              cornerRadius = 12.dp,
+              modifier = Modifier
+                .clickable(
+                  interactionSource = remember { MutableInteractionSource() },
+                  indication = null,
+                  onClick = onLogoTap,
+                )
+                .testTag("spardha_logo_admin_trigger"),
+            )
             Column {
               Text(
                 text = stringResource(id = R.string.app_name),
