@@ -10,6 +10,8 @@ import org.junit.Test
 
 class AppUpdateEvaluatorTest {
 
+  private val testJson = Json { ignoreUnknownKeys = true }
+
   private fun sampleManifest(
     versionCode: Int = 3,
     isForceUpdate: Boolean = false,
@@ -102,7 +104,7 @@ class AppUpdateEvaluatorTest {
         "extraField": true
       }
     """.trimIndent()
-    val parsed = Json { ignoreUnknownKeys = true }.decodeFromString<RemoteAppVersionManifest>(rawJson)
+    val parsed = testJson.decodeFromString<RemoteAppVersionManifest>(rawJson)
     assertEquals(2, parsed.latestVersionCode)
     assertEquals("1.1", parsed.latestVersionName)
   }

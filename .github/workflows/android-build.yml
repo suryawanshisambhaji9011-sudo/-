@@ -14,6 +14,9 @@ jobs:
     name: Build & Test SPARDHA LIVE
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      GRADLE_OPTS: "-Xmx512m -Dfile.encoding=UTF-8"
+      JAVA_TOOL_OPTIONS: "-Dfile.encoding=UTF-8"
 
     steps:
       - name: Checkout repository
@@ -68,17 +71,17 @@ jobs:
           fi
 
       - name: Compile Kotlin sources
-        run: ${{ steps.gradle_cmd.outputs.cmd }} :app:compileDebugKotlin --no-daemon --stacktrace
+        run: ${{ steps.gradle_cmd.outputs.cmd }} :app:compileDebugKotlin --no-daemon --max-workers=2 -Dorg.gradle.configuration-cache=false -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8" --stacktrace
 
       - name: Run core unit tests
-        run: ${{ steps.gradle_cmd.outputs.cmd }} :app:testDebugUnitTest --tests "com.example.ExampleUnitTest" --tests "com.example.MainViewModelTest" --tests "com.example.Phase2LogicTest" --tests "com.example.AppUpdateEvaluatorTest" --tests "com.example.CloudProfileValidationTest" --no-daemon --stacktrace
+        run: ${{ steps.gradle_cmd.outputs.cmd }} :app:testDebugUnitTest --tests "com.example.ExampleUnitTest" --tests "com.example.MainViewModelTest" --tests "com.example.Phase2LogicTest" --tests "com.example.AppUpdateEvaluatorTest" --tests "com.example.CloudProfileValidationTest" --no-daemon --max-workers=2 -Dorg.gradle.configuration-cache=false -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8" --stacktrace
 
       - name: Run Robolectric UI tests
         continue-on-error: true
-        run: ${{ steps.gradle_cmd.outputs.cmd }} :app:testDebugUnitTest --tests "com.example.ExampleRobolectricTest" --tests "com.example.SpardhaUiTest" --no-daemon --stacktrace
+        run: ${{ steps.gradle_cmd.outputs.cmd }} :app:testDebugUnitTest --tests "com.example.ExampleRobolectricTest" --tests "com.example.SpardhaUiTest" --no-daemon --max-workers=2 -Dorg.gradle.configuration-cache=false -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8" --stacktrace
 
       - name: Build Debug APK
-        run: ${{ steps.gradle_cmd.outputs.cmd }} :app:assembleDebug --no-daemon --stacktrace
+        run: ${{ steps.gradle_cmd.outputs.cmd }} :app:assembleDebug --no-daemon --max-workers=2 -Dorg.gradle.configuration-cache=false -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8" --stacktrace
 
       - name: Verify APK output exists
         shell: bash
