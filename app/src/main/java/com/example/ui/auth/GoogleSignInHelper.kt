@@ -1,5 +1,6 @@
 package com.example.ui.auth
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.util.Log
@@ -35,6 +36,21 @@ sealed interface AuthSessionState {
 
 object GoogleSignInHelper {
 
+  @SuppressLint("DiscouragedApi")
+  internal fun resolveWebClientId(context: Context): String? {
+    val resId = context.resources.getIdentifier(
+      "default_web_client_id",
+      "string",
+      context.packageName,
+    )
+    if (resId == 0) return null
+    return try {
+      context.getString(resId).trim().takeIf { it.isNotEmpty() }
+    } catch (_: Exception) {
+      null
+    }
+  }
+
   fun currentAuthSessionUser(): AuthSessionUser? {
     val user = try {
       Firebase.auth.currentUser
@@ -66,9 +82,8 @@ object GoogleSignInHelper {
       onAuthSuccess()
       return
     }
-    val clientId = try {
-      context.getString(R.string.default_web_client_id)
-    } catch (_: Exception) {
+    val clientId = resolveWebClientId(context)
+    if (clientId == null) {
       onUnauthenticated()
       return
     }
@@ -104,9 +119,8 @@ object GoogleSignInHelper {
     scope: CoroutineScope,
     onAuthCancelled: () -> Unit = {},
   ) {
-    val clientId = try {
-      context.getString(R.string.default_web_client_id)
-    } catch (_: Exception) {
+    val clientId = resolveWebClientId(context)
+    if (clientId == null) {
       onAuthError(context.getString(R.string.auth_config_missing))
       return
     }

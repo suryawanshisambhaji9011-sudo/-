@@ -3,8 +3,10 @@ package com.example
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.model.AppLanguage
+import com.example.ui.auth.GoogleSignInHelper
 import com.example.utils.createLocalizedContext
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -36,5 +38,12 @@ class ExampleRobolectricTest {
     val englishContext = baseContext.createLocalizedContext(AppLanguage.ENGLISH)
     assertEquals("Home", englishContext.getString(R.string.nav_home))
     assertEquals("This feature will be available soon.", englishContext.getString(R.string.coming_soon_message))
+  }
+
+  @Test
+  fun `resolveWebClientId returns null or non-blank client id without throwing`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val clientId = GoogleSignInHelper.resolveWebClientId(context)
+    assertTrue(clientId == null || clientId.isNotBlank())
   }
 }

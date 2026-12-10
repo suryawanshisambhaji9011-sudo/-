@@ -70,6 +70,19 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
+      - name: Ensure google-services.json if provided via secret
+        shell: bash
+        env:
+          GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ ! -f app/google-services.json ] && [ -n "$GOOGLE_SERVICES_JSON_B64" ]; then
+            if printf '%s' "$GOOGLE_SERVICES_JSON_B64" | head -c 1 | grep -q '{'; then
+              printf '%s' "$GOOGLE_SERVICES_JSON_B64" > app/google-services.json
+            else
+              printf '%s' "$GOOGLE_SERVICES_JSON_B64" | base64 -d > app/google-services.json
+            fi
+          fi
+
       - name: Compile Kotlin sources
         run: ${{ steps.gradle_cmd.outputs.cmd }} :app:compileDebugKotlin --no-daemon --max-workers=2 -Dorg.gradle.configuration-cache=false -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8" --stacktrace
 
