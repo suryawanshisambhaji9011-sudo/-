@@ -6,6 +6,7 @@ import com.example.data.local.entity.SubjectEntity
 import com.example.data.local.entity.TestAttemptEntity
 import com.example.data.local.entity.TestPaperEntity
 import com.example.data.local.seed.DatabaseSeeder
+import com.example.data.remote.CloudTestAttempt
 import com.example.domain.logic.TestPaperValidator
 import com.example.domain.logic.TestScoringCalculator
 import com.example.domain.model.AttemptReviewDetail
@@ -44,6 +45,11 @@ interface SpardhaRepository {
   suspend fun deleteQuestion(testPaperId: Long, questionId: Long)
   suspend fun approveAndPublishTest(testPaperId: Long): Boolean
   suspend fun unpublishToDraft(testPaperId: Long)
+
+  suspend fun getAttemptForCloudSync(attemptId: Long): CloudTestAttempt? = null
+  suspend fun getAllAttemptsForCloudSync(): List<CloudTestAttempt> = emptyList()
+  suspend fun importCloudAttempts(cloudAttempts: List<CloudTestAttempt>) = Unit
+  suspend fun clearAttemptsOnAccountSwitch() = Unit
 }
 
 class RoomSpardhaRepository(
@@ -361,6 +367,70 @@ class RoomSpardhaRepository(
       status = nextStatus,
       totalMarks = validation.totalMarks,
       updatedAt = System.currentTimeMillis(),
+    )
+  }
+
+  override suspend fun getAttemptForCloudSync(attemptId: Long): CloudTestAttempt? = withContext(Dispatchers.IO) {
+    seeder.ensureSeeded()
+    val attempt = attemptDao.getAttemptByIdOnce(attemptId) ?: return@withContext null
+    toCloudAttempt(attempt)
+  }
+
+  override suspend fun getAllAttemptsForCloudSync(): List<CloudTestAttempt> = withContext(Dispatchers.IO) {
+    seeder.ensureSeeded()
+    attemptDao.getAllAttemptsOnce().mapNotNull { toCloudAttempt(it) }
+  }
+
+  override suspend fun importCloudAttempts(cloudAttempts: List<CloudTestAttempt>) = withContext(Dispatchers.IO) {
+    seeder.ensureSeeded()
+    val validPaperIds = testPaperDao.getAllTestPaperIds().toHashSet()
+    cloudAttempts.forEach { cloud ->
+      if (cloud.testPaperId in validPaperIds && cloud.attemptedAtMillis > 0L) {
+        val count = attemptDao.countByPaperAndTime(cloud.testPaperId, cloud.attemptedAtMillis)
+        if (count == 0) {
+          attemptDao.insertAttempt(
+            TestAttemptEntity(
+              testPaperId = cloud.testPaperId,
+              subjectId = cloud.subjectId,
+              score = cloud.score,
+              totalMarks = cloud.totalMarks,
+              correctCount = cloud.correctCount,
+              wrongCount = cloud.wrongCount,
+              skippedCount = cloud.skippedCount,
+              timeTakenSeconds = cloud.timeTakenSeconds,
+              selectedAnswersSerialized = cloud.selectedAnswersSerialized,
+              attemptedAtMillis = cloud.attemptedAtMillis,
+            ),
+          )
+        }
+      }
+    }
+  }
+
+  override suspend fun clearAttemptsOnAccountSwitch() = withContext(Dispatchers.IO) {
+    attemptDao.clearAllAttempts()
+  }
+
+  private suspend fun toCloudAttempt(attempt: TestAttemptEntity): CloudTestAttempt? {
+    val paper = testPaperDao.getTestPaperById(attempt.testPaperId) ?: return null
+    val subject = subjectDao.getSubjectByIdOnce(attempt.subjectId) ?: return null
+    return CloudTestAttempt(
+      testPaperId = attempt.testPaperId,
+      subjectId = attempt.subjectId,
+      testTitleMr = paper.titleMr,
+      testTitleHi = paper.titleHi,
+      testTitleEn = paper.titleEn,
+      subjectNameMr = subject.nameMr,
+      subjectNameHi = subject.nameHi,
+      subjectNameEn = subject.nameEn,
+      score = attempt.score,
+      totalMarks = attempt.totalMarks,
+      correctCount = attempt.correctCount,
+      wrongCount = attempt.wrongCount,
+      skippedCount = attempt.skippedCount,
+      timeTakenSeconds = attempt.timeTakenSeconds,
+      selectedAnswersSerialized = attempt.selectedAnswersSerialized,
+      attemptedAtMillis = attempt.attemptedAtMillis,
     )
   }
 }

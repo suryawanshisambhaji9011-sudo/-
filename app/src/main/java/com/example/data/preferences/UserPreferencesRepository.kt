@@ -27,6 +27,8 @@ interface UserPreferencesRepository {
   suspend fun updateLanguage(language: AppLanguage)
 
   suspend fun updateSnoozedVersionCode(versionCode: Int)
+
+  suspend fun updateLastSignedInUid(uid: String) {}
 }
 
 class DataStoreUserPreferencesRepository(
@@ -37,6 +39,7 @@ class DataStoreUserPreferencesRepository(
     val THEME_MODE = stringPreferencesKey("theme_mode")
     val APP_LANGUAGE = stringPreferencesKey("app_language")
     val SNOOZED_UPDATE_VERSION_CODE = intPreferencesKey("snoozed_update_version_code")
+    val LAST_SIGNED_IN_UID = stringPreferencesKey("last_signed_in_uid")
   }
 
   override val userPreferencesFlow: Flow<UserPreferences> =
@@ -53,6 +56,7 @@ class DataStoreUserPreferencesRepository(
           themeMode = ThemeMode.fromKey(prefs[Keys.THEME_MODE]),
           language = AppLanguage.fromCode(prefs[Keys.APP_LANGUAGE]),
           snoozedUpdateVersionCode = prefs[Keys.SNOOZED_UPDATE_VERSION_CODE] ?: 0,
+          lastSignedInUid = prefs[Keys.LAST_SIGNED_IN_UID].orEmpty(),
         )
       }
 
@@ -71,6 +75,12 @@ class DataStoreUserPreferencesRepository(
   override suspend fun updateSnoozedVersionCode(versionCode: Int) {
     context.userPreferencesDataStore.edit { prefs ->
       prefs[Keys.SNOOZED_UPDATE_VERSION_CODE] = versionCode
+    }
+  }
+
+  override suspend fun updateLastSignedInUid(uid: String) {
+    context.userPreferencesDataStore.edit { prefs ->
+      prefs[Keys.LAST_SIGNED_IN_UID] = uid
     }
   }
 }

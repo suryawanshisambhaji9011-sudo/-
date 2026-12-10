@@ -1,8 +1,6 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,45 +13,57 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForwardIos
+import androidx.compose.material.icons.automirrored.rounded.Logout
+import androidx.compose.material.icons.outlined.CloudDone
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.LocationCity
 import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material.icons.outlined.Verified
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.model.AppLanguage
 import com.example.data.model.ThemeMode
 import com.example.data.model.UserPreferences
+import com.example.data.remote.CloudStudentProfile
 import com.example.domain.model.UpdateCheckStatus
 import com.example.ui.components.SpardhaTopBar
+import com.example.ui.components.StudentAvatar
 import com.example.utils.AppMetadata
 
 @Composable
@@ -62,6 +72,11 @@ fun ProfileScreen(
   onOpenSettings: () -> Unit,
   onOpenAbout: () -> Unit,
   modifier: Modifier = Modifier,
+  studentProfile: CloudStudentProfile? = null,
+  fallbackDisplayName: String = "",
+  fallbackEmail: String = "",
+  onEditProfile: () -> Unit = {},
+  onSignOut: () -> Unit = {},
   isCheckingForUpdate: Boolean = false,
   updateCheckStatus: UpdateCheckStatus = UpdateCheckStatus.NONE,
   onCheckForUpdates: () -> Unit = {},
@@ -70,6 +85,7 @@ fun ProfileScreen(
   val snackbarHostState = remember { SnackbarHostState() }
   val upToDateMessage = stringResource(id = R.string.update_up_to_date, AppMetadata.versionName)
   val checkFailedMessage = stringResource(id = R.string.update_check_failed)
+  var showSignOutDialog by remember { mutableStateOf(false) }
 
   LaunchedEffect(updateCheckStatus) {
     when (updateCheckStatus) {
@@ -96,6 +112,12 @@ fun ProfileScreen(
     ThemeMode.DARK -> stringResource(id = R.string.settings_theme_dark)
     ThemeMode.SYSTEM -> stringResource(id = R.string.settings_theme_system)
   }
+
+  val resolvedName = studentProfile?.fullName?.takeIf { it.isNotBlank() }
+    ?: fallbackDisplayName.takeIf { it.isNotBlank() }
+    ?: stringResource(id = R.string.student_name_placeholder)
+  val resolvedUsername = studentProfile?.username?.takeIf { it.isNotBlank() }
+  val resolvedEmail = studentProfile?.email?.takeIf { it.isNotBlank() } ?: fallbackEmail
 
   Scaffold(
     modifier = modifier
@@ -137,21 +159,16 @@ fun ProfileScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp),
           ) {
-            Image(
-              painter = painterResource(id = R.drawable.img_student_avatar),
-              contentDescription = stringResource(id = R.string.cd_student_avatar),
-              contentScale = ContentScale.Crop,
-              modifier = Modifier
-                .size(84.dp)
-                .clip(CircleShape)
-                .border(2.dp, MaterialTheme.colorScheme.primary, CircleShape),
+            StudentAvatar(
+              photoBase64 = studentProfile?.photoBase64.orEmpty(),
+              size = 88.dp,
             )
 
             Spacer(modifier = Modifier.height(2.dp))
 
             Text(
-              text = stringResource(id = R.string.student_name_placeholder),
-              style = MaterialTheme.typography.titleLarge,
+              text = resolvedName,
+              style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
               color = MaterialTheme.colorScheme.onSurface,
               textAlign = TextAlign.Center,
             )
@@ -160,20 +177,109 @@ fun ProfileScreen(
               shape = RoundedCornerShape(50),
               color = MaterialTheme.colorScheme.primaryContainer,
             ) {
-              Text(
-                text = stringResource(id = R.string.student_id_placeholder),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
+              Row(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+              ) {
+                Icon(
+                  imageVector = Icons.Outlined.CloudDone,
+                  contentDescription = null,
+                  tint = MaterialTheme.colorScheme.primary,
+                  modifier = Modifier.size(15.dp),
+                )
+                Text(
+                  text = if (resolvedUsername != null) {
+                    "@$resolvedUsername"
+                  } else {
+                    stringResource(id = R.string.profile_synced_badge)
+                  },
+                  style = MaterialTheme.typography.labelMedium,
+                  color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+              }
+            }
+
+            if (resolvedEmail.isNotBlank()) {
+              Text(
+                text = resolvedEmail,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
               )
             }
 
+            val examText = studentProfile?.targetExam?.takeIf { it.isNotBlank() }
+            val districtText = studentProfile?.district?.takeIf { it.isNotBlank() }
+            if (examText != null || districtText != null) {
+              Row(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+              ) {
+                if (examText != null) {
+                  Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                  ) {
+                    Icon(
+                      imageVector = Icons.Outlined.School,
+                      contentDescription = null,
+                      tint = MaterialTheme.colorScheme.primary,
+                      modifier = Modifier.size(15.dp),
+                    )
+                    Text(
+                      text = examText,
+                      style = MaterialTheme.typography.labelMedium,
+                      color = MaterialTheme.colorScheme.onSurface,
+                    )
+                  }
+                }
+                if (districtText != null) {
+                  Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                  ) {
+                    Icon(
+                      imageVector = Icons.Outlined.LocationCity,
+                      contentDescription = null,
+                      tint = MaterialTheme.colorScheme.primary,
+                      modifier = Modifier.size(15.dp),
+                    )
+                    Text(
+                      text = districtText,
+                      style = MaterialTheme.typography.labelMedium,
+                      color = MaterialTheme.colorScheme.onSurface,
+                    )
+                  }
+                }
+              }
+            }
+
+            val bioText = studentProfile?.bio?.takeIf { it.isNotBlank() }
             Text(
-              text = stringResource(id = R.string.profile_account_note),
+              text = bioText ?: stringResource(id = R.string.profile_complete_prompt),
               style = MaterialTheme.typography.bodySmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
               textAlign = TextAlign.Center,
             )
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            Button(
+              onClick = onEditProfile,
+              shape = RoundedCornerShape(12.dp),
+              modifier = Modifier
+                .fillMaxWidth()
+                .testTag("edit_profile_button"),
+            ) {
+              Icon(
+                imageVector = Icons.Outlined.Edit,
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+              )
+              Spacer(modifier = Modifier.size(8.dp))
+              Text(text = stringResource(id = R.string.profile_edit_button))
+            }
           }
         }
 
@@ -235,8 +341,51 @@ fun ProfileScreen(
             )
           }
         }
+
+        OutlinedButton(
+          onClick = { showSignOutDialog = true },
+          colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+          border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.55f)),
+          shape = RoundedCornerShape(12.dp),
+          modifier = Modifier
+            .fillMaxWidth()
+            .testTag("sign_out_row"),
+        ) {
+          Icon(
+            imageVector = Icons.AutoMirrored.Rounded.Logout,
+            contentDescription = null,
+            modifier = Modifier.size(18.dp),
+          )
+          Spacer(modifier = Modifier.size(8.dp))
+          Text(text = stringResource(id = R.string.profile_sign_out))
+        }
       }
     }
+  }
+
+  if (showSignOutDialog) {
+    AlertDialog(
+      onDismissRequest = { showSignOutDialog = false },
+      title = { Text(text = stringResource(id = R.string.profile_sign_out_confirm_title)) },
+      text = { Text(text = stringResource(id = R.string.profile_sign_out_confirm_body)) },
+      confirmButton = {
+        Button(
+          onClick = {
+            showSignOutDialog = false
+            onSignOut()
+          },
+          colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+          modifier = Modifier.testTag("confirm_sign_out_button"),
+        ) {
+          Text(text = stringResource(id = R.string.profile_sign_out_confirm_yes))
+        }
+      },
+      dismissButton = {
+        TextButton(onClick = { showSignOutDialog = false }) {
+          Text(text = stringResource(id = R.string.action_cancel))
+        }
+      },
+    )
   }
 }
 

@@ -1,0 +1,185 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidUsernameId(username) {
+      return username is string && username.size() >= 3 && username.size() <= 24 && username.matches('^[a-z0-9_]{3,24}$');
+    }
+
+    function isValidStudentProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.fullName is string && data.fullName.size() <= 80 &&
+             data.username is string && (data.username.size() == 0 || isValidUsernameId(data.username)) &&
+             data.email is string && data.email.size() <= 120 &&
+             data.targetExam is string && data.targetExam.size() <= 80 &&
+             data.district is string && data.district.size() <= 60 &&
+             data.bio is string && data.bio.size() <= 240 &&
+             data.photoBase64 is string && data.photoBase64.size() <= 120000 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidUsernameClaim(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidCloudAttempt(data) {
+      return data.testPaperId is int && data.testPaperId > 0 &&
+             data.subjectId is int && data.subjectId > 0 &&
+             data.testTitleMr is string && data.testTitleMr.size() <= 160 &&
+             data.testTitleHi is string && data.testTitleHi.size() <= 160 &&
+             data.testTitleEn is string && data.testTitleEn.size() <= 160 &&
+             data.subjectNameMr is string && data.subjectNameMr.size() <= 100 &&
+             data.subjectNameHi is string && data.subjectNameHi.size() <= 100 &&
+             data.subjectNameEn is string && data.subjectNameEn.size() <= 100 &&
+             data.score is int && data.score >= 0 && data.score <= 1000 &&
+             data.totalMarks is int && data.totalMarks >= 1 && data.totalMarks <= 1000 &&
+             data.correctCount is int && data.correctCount >= 0 && data.correctCount <= 500 &&
+             data.wrongCount is int && data.wrongCount >= 0 && data.wrongCount <= 500 &&
+             data.skippedCount is int && data.skippedCount >= 0 && data.skippedCount <= 500 &&
+             data.timeTakenSeconds is int && data.timeTakenSeconds >= 0 && data.timeTakenSeconds <= 36000 &&
+             data.selectedAnswersSerialized is string && data.selectedAnswersSerialized.size() <= 5000 &&
+             data.attemptedAtMillis is int && data.attemptedAtMillis > 0 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       incoming().keys().hasAll([
+                         'userId', 'fullName', 'username', 'email',
+                         'targetExam', 'district', 'bio', 'photoBase64',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'fullName', 'username', 'email',
+                         'targetExam', 'district', 'bio', 'photoBase64',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().userId == request.auth.uid &&
+                       isValidStudentProfile(incoming()) &&
+                       (
+                         incoming().username == '' ||
+                         (
+                           existsAfter(/databases/$(database)/documents/usernames/$(incoming().username)) &&
+                           getAfter(/databases/$(database)/documents/usernames/$(incoming().username)).data.userId == request.auth.uid
+                         )
+                       );
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       isValidStudentProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'fullName', 'username', 'email', 'targetExam',
+                         'district', 'bio', 'photoBase64', 'updatedAt'
+                       ]) &&
+                       (
+                         incoming().username == '' ||
+                         (
+                           existsAfter(/databases/$(database)/documents/usernames/$(incoming().username)) &&
+                           getAfter(/databases/$(database)/documents/usernames/$(incoming().username)).data.userId == request.auth.uid
+                         )
+                       );
+
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+
+      match /attempts/{attemptId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(attemptId) && request.auth.uid == userId;
+        allow list: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+
+        allow create: if isSignedIn() &&
+                         isValidId(userId) &&
+                         isValidId(attemptId) &&
+                         request.auth.uid == userId &&
+                         incoming().keys().hasAll([
+                           'testPaperId', 'subjectId',
+                           'testTitleMr', 'testTitleHi', 'testTitleEn',
+                           'subjectNameMr', 'subjectNameHi', 'subjectNameEn',
+                           'score', 'totalMarks', 'correctCount', 'wrongCount', 'skippedCount',
+                           'timeTakenSeconds', 'selectedAnswersSerialized', 'attemptedAtMillis',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'testPaperId', 'subjectId',
+                           'testTitleMr', 'testTitleHi', 'testTitleEn',
+                           'subjectNameMr', 'subjectNameHi', 'subjectNameEn',
+                           'score', 'totalMarks', 'correctCount', 'wrongCount', 'skippedCount',
+                           'timeTakenSeconds', 'selectedAnswersSerialized', 'attemptedAtMillis',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidCloudAttempt(incoming());
+
+        allow update: if isSignedIn() &&
+                         isValidId(userId) &&
+                         isValidId(attemptId) &&
+                         request.auth.uid == userId &&
+                         isValidCloudAttempt(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().testPaperId == existing().testPaperId &&
+                         incoming().subjectId == existing().subjectId &&
+                         incoming().attemptedAtMillis == existing().attemptedAtMillis &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'testTitleMr', 'testTitleHi', 'testTitleEn',
+                           'subjectNameMr', 'subjectNameHi', 'subjectNameEn',
+                           'score', 'totalMarks', 'correctCount', 'wrongCount', 'skippedCount',
+                           'timeTakenSeconds', 'selectedAnswersSerialized', 'updatedAt'
+                         ]);
+
+        allow delete: if isSignedIn() && isValidId(userId) && isValidId(attemptId) && request.auth.uid == userId;
+      }
+    }
+
+    match /usernames/{username} {
+      allow get: if isSignedIn() && isValidUsernameId(username);
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+                       isValidUsernameId(username) &&
+                       incoming().keys().hasAll(['userId', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'createdAt', 'updatedAt']) &&
+                       isValidUsernameClaim(incoming()) &&
+                       incoming().userId == request.auth.uid;
+
+      allow update: if isSignedIn() &&
+                       isValidUsernameId(username) &&
+                       isValidUsernameClaim(incoming()) &&
+                       existing().userId == request.auth.uid &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['updatedAt']);
+
+      allow delete: if isSignedIn() && isValidUsernameId(username) && existing().userId == request.auth.uid;
+    }
+  }
+}

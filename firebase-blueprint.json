@@ -1,0 +1,212 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Authenticated student profile stored per user ID with editable personal details, unique username, compressed avatar photo, and server timestamps.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the student owner."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Student display/full name (max 80 chars)."
+        },
+        "username": {
+          "type": "string",
+          "description": "Unique lowercase handle matching ^[a-z0-9_]{3,24}$ or empty string before selection."
+        },
+        "email": {
+          "type": "string",
+          "description": "Google account email address (private to owner)."
+        },
+        "targetExam": {
+          "type": "string",
+          "description": "Competitive exam goal such as MPSC, Police Bharti, Talathi."
+        },
+        "district": {
+          "type": "string",
+          "description": "Student district or city."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Short personal study goal or bio (max 240 chars)."
+        },
+        "photoBase64": {
+          "type": "string",
+          "description": "Compressed JPEG profile thumbnail encoded as Base64 (max 120000 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated last update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "username",
+        "email",
+        "targetExam",
+        "district",
+        "bio",
+        "photoBase64",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Global uniqueness reservation document mapping normalized lowercase username to owning Firebase UID.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID that owns this username."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated reservation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudTestAttempt": {
+      "title": "CloudTestAttempt",
+      "description": "Synced 20-mark test attempt record under a student's account for cross-device history and progress restoration.",
+      "type": "object",
+      "properties": {
+        "testPaperId": {
+          "type": "integer",
+          "description": "Seeded or local test paper ID."
+        },
+        "subjectId": {
+          "type": "integer",
+          "description": "Seeded or local subject ID."
+        },
+        "testTitleMr": {
+          "type": "string",
+          "description": "Marathi test title snapshot."
+        },
+        "testTitleHi": {
+          "type": "string",
+          "description": "Hindi test title snapshot."
+        },
+        "testTitleEn": {
+          "type": "string",
+          "description": "English test title snapshot."
+        },
+        "subjectNameMr": {
+          "type": "string",
+          "description": "Marathi subject name snapshot."
+        },
+        "subjectNameHi": {
+          "type": "string",
+          "description": "Hindi subject name snapshot."
+        },
+        "subjectNameEn": {
+          "type": "string",
+          "description": "English subject name snapshot."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Marks scored in the attempt."
+        },
+        "totalMarks": {
+          "type": "integer",
+          "description": "Total maximum marks of the test paper."
+        },
+        "correctCount": {
+          "type": "integer",
+          "description": "Number of correct answers."
+        },
+        "wrongCount": {
+          "type": "integer",
+          "description": "Number of wrong answers."
+        },
+        "skippedCount": {
+          "type": "integer",
+          "description": "Number of skipped questions."
+        },
+        "timeTakenSeconds": {
+          "type": "integer",
+          "description": "Time taken in seconds."
+        },
+        "selectedAnswersSerialized": {
+          "type": "string",
+          "description": "Serialized question-to-option selection string."
+        },
+        "attemptedAtMillis": {
+          "type": "integer",
+          "description": "Epoch millis when the test was submitted."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "testPaperId",
+        "subjectId",
+        "testTitleMr",
+        "testTitleHi",
+        "testTitleEn",
+        "subjectNameMr",
+        "subjectNameHi",
+        "subjectNameEn",
+        "score",
+        "totalMarks",
+        "correctCount",
+        "wrongCount",
+        "skippedCount",
+        "timeTakenSeconds",
+        "selectedAnswersSerialized",
+        "attemptedAtMillis",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/StudentProfile"
+      },
+      "description": "Private authenticated student profile document."
+    },
+    "/usernames/{username}": {
+      "schema": {
+        "$ref": "#/entities/UsernameClaim"
+      },
+      "description": "Unique username reservation index enforcing one owner per handle."
+    },
+    "/users/{userId}/attempts/{attemptId}": {
+      "schema": {
+        "$ref": "#/entities/CloudTestAttempt"
+      },
+      "description": "Per-student synced practice and test attempt records."
+    }
+  }
+}

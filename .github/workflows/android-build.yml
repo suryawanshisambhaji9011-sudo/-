@@ -71,7 +71,7 @@ jobs:
         run: ${{ steps.gradle_cmd.outputs.cmd }} :app:compileDebugKotlin --no-daemon --stacktrace
 
       - name: Run core unit tests
-        run: ${{ steps.gradle_cmd.outputs.cmd }} :app:testDebugUnitTest --tests "com.example.ExampleUnitTest" --tests "com.example.MainViewModelTest" --tests "com.example.Phase2LogicTest" --tests "com.example.AppUpdateEvaluatorTest" --no-daemon --stacktrace
+        run: ${{ steps.gradle_cmd.outputs.cmd }} :app:testDebugUnitTest --tests "com.example.ExampleUnitTest" --tests "com.example.MainViewModelTest" --tests "com.example.Phase2LogicTest" --tests "com.example.AppUpdateEvaluatorTest" --tests "com.example.CloudProfileValidationTest" --no-daemon --stacktrace
 
       - name: Run Robolectric UI tests
         continue-on-error: true

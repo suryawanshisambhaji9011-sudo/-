@@ -41,6 +41,9 @@ data object SettingsRoute
 data object AboutRoute
 
 @Serializable
+data object EditProfileRoute
+
+@Serializable
 data class SubjectDetailRoute(val subjectId: Long)
 
 @Serializable

@@ -19,6 +19,9 @@ interface SubjectDao {
   @Query("SELECT * FROM subjects WHERE id = :subjectId LIMIT 1")
   fun observeSubjectById(subjectId: Long): Flow<SubjectEntity?>
 
+  @Query("SELECT * FROM subjects WHERE id = :subjectId LIMIT 1")
+  suspend fun getSubjectByIdOnce(subjectId: Long): SubjectEntity?
+
   @Query("SELECT COUNT(*) FROM subjects")
   suspend fun getSubjectCount(): Int
 
@@ -51,6 +54,9 @@ interface TestPaperDao {
 
   @Update
   suspend fun updateTestPaper(testPaper: TestPaperEntity)
+
+  @Query("SELECT id FROM test_papers")
+  suspend fun getAllTestPaperIds(): List<Long>
 
   @Query("UPDATE test_papers SET status = :status, totalMarks = :totalMarks, updatedAtMillis = :updatedAt WHERE id = :testPaperId")
   suspend fun updateStatusAndMarks(testPaperId: Long, status: String, totalMarks: Int, updatedAt: Long)
@@ -87,6 +93,18 @@ interface TestAttemptDao {
 
   @Query("SELECT * FROM test_attempts WHERE id = :attemptId LIMIT 1")
   fun observeAttemptById(attemptId: Long): Flow<TestAttemptEntity?>
+
+  @Query("SELECT * FROM test_attempts ORDER BY attemptedAtMillis DESC")
+  suspend fun getAllAttemptsOnce(): List<TestAttemptEntity>
+
+  @Query("SELECT * FROM test_attempts WHERE id = :attemptId LIMIT 1")
+  suspend fun getAttemptByIdOnce(attemptId: Long): TestAttemptEntity?
+
+  @Query("SELECT COUNT(*) FROM test_attempts WHERE testPaperId = :testPaperId AND attemptedAtMillis = :attemptedAtMillis")
+  suspend fun countByPaperAndTime(testPaperId: Long, attemptedAtMillis: Long): Int
+
+  @Query("DELETE FROM test_attempts")
+  suspend fun clearAllAttempts()
 
   @Insert(onConflict = OnConflictStrategy.REPLACE)
   suspend fun insertAttempt(attempt: TestAttemptEntity): Long

@@ -193,4 +193,41 @@
     <string name="update_checking">अपडेट जांचा जा रहा है…</string>
     <string name="update_up_to_date">आपका ऐप पहले से ही नवीनतम संस्करण (v%1$s) पर है।</string>
     <string name="update_check_failed">अपडेट की जांच नहीं हो सकी। कृपया इंटरनेट कनेक्शन जांचें।</string>
+
+    <!-- Cloud Auth, Student Profile & Cross-Device Sync -->
+    <string name="auth_welcome_title">SPARDHA LIVE में आपका स्वागत है</string>
+    <string name="auth_welcome_subtitle">अपना प्रोफ़ाइल, फ़ोटो, यूनिक यूज़रनेम और अभ्यास इतिहास किसी भी मोबाइल पर सुरक्षित रखें।</string>
+    <string name="auth_benefit_sync">किसी भी नए फ़ोन पर लॉगिन करने पर आपका पूरा अभ्यास और स्कोर इतिहास तुरंत वापस मिलेगा।</string>
+    <string name="auth_benefit_profile">अपना नाम, यूनिक @username, लक्ष्य परीक्षा और अपनी फ़ोटो सहेजें।</string>
+    <string name="auth_benefit_offline">सभी विषयों के नोट्स और टेस्ट ऑफ़लाइन भी उपलब्ध रहेंगे।</string>
+    <string name="auth_google_button">Google से साइन इन करें</string>
+    <string name="auth_signing_in">साइन इन हो रहा है…</string>
+    <string name="auth_error_generic">साइन इन करने में समस्या आई। कृपया पुनः प्रयास करें।</string>
+    <string name="auth_config_missing">Google साइन-इन कॉन्फ़िगरेशन नहीं मिला।</string>
+
+    <string name="profile_edit_button">प्रोफ़ाइल और फ़ोटो संपादित करें</string>
+    <string name="profile_edit_title">प्रोफ़ाइल संपादित करें</string>
+    <string name="profile_change_photo">फ़ोटो चुनें / बदलें</string>
+    <string name="profile_remove_photo">फ़ोटो हटाएं</string>
+    <string name="profile_photo_updated">फ़ोटो चुना गया! सहेजने के लिए नीचे दिया गया बटन दबाएं।</string>
+    <string name="profile_photo_failed">फ़ोटो प्रोसेस नहीं हो सकी। कृपया दूसरी फ़ोटो चुनें।</string>
+    <string name="profile_full_name_label">छात्र का पूरा नाम</string>
+    <string name="profile_username_label">यूनिक यूज़रनेम (Username)</string>
+    <string name="profile_username_hint">केवल छोटे अंग्रेजी अक्षर, अंक और _ (3 से 24 अक्षर)</string>
+    <string name="profile_username_checking">उपलब्धता जांची जा रही है…</string>
+    <string name="profile_username_available">यह यूज़रनेम उपलब्ध है</string>
+    <string name="profile_username_taken">यह यूज़रनेम पहले से उपयोग में है। कृपया दूसरा चुनें।</string>
+    <string name="profile_username_invalid">कृपया 3-24 छोटे अक्षर, अंक या _ का उपयोग करें।</string>
+    <string name="profile_target_exam_label">लक्ष्य परीक्षा (जैसे MPSC, पुलिस भर्ती, तलाठी)</string>
+    <string name="profile_district_label">जिला / शहर</string>
+    <string name="profile_bio_label">अध्ययन लक्ष्य / परिचय</string>
+    <string name="profile_save_success">आपका प्रोफ़ाइल क्लाउड पर सफलतापूर्वक सहेजा गया!</string>
+    <string name="profile_error_name_required">कृपया छात्र का पूरा नाम दर्ज करें।</string>
+    <string name="profile_error_save_failed">प्रोफ़ाइल सहेजा नहीं जा सका। कृपया इंटरनेट और विवरण जांचें।</string>
+    <string name="profile_synced_badge">क्लाउड खाता सिंक</string>
+    <string name="profile_complete_prompt">अपना @username और फ़ोटो सेट करने के लिए प्रोफ़ाइल संपादित करें।</string>
+    <string name="profile_sign_out">साइन आउट करें</string>
+    <string name="profile_sign_out_confirm_title">खाते से साइन आउट करें?</string>
+    <string name="profile_sign_out_confirm_body">आपका प्रोफ़ाइल और टेस्ट स्कोर आपके Google खाते में सुरक्षित हैं। आप किसी भी अन्य डिवाइस पर दोबारा साइन इन कर सकते हैं।</string>
+    <string name="profile_sign_out_confirm_yes">साइन आउट</string>
 </resources>

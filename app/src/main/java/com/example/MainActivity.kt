@@ -55,6 +55,8 @@ class MainActivity : ComponentActivity() {
             viewModel = mainViewModel,
             examViewModel = examViewModel,
             uiState = uiState,
+            preferencesRepository = preferencesRepository,
+            spardhaRepository = examRepository,
           )
         }
       }

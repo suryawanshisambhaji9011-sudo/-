@@ -193,4 +193,41 @@
     <string name="update_checking">Checking for updates…</string>
     <string name="update_up_to_date">Your app is already up to date (v%1$s).</string>
     <string name="update_check_failed">Could not check for updates. Please check your internet connection.</string>
+
+    <!-- Cloud Auth, Student Profile & Cross-Device Sync -->
+    <string name="auth_welcome_title">Welcome to SPARDHA LIVE</string>
+    <string name="auth_welcome_subtitle">Keep your profile, photo, unique @username, and full test history synced across any mobile phone.</string>
+    <string name="auth_benefit_sync">Sign in on any new device to immediately restore your profile and practice scores.</string>
+    <string name="auth_benefit_profile">Customize your name, unique @username, target exam, and profile photo.</string>
+    <string name="auth_benefit_offline">All subject notes and 20-mark tests continue working offline seamlessly.</string>
+    <string name="auth_google_button">Sign in with Google</string>
+    <string name="auth_signing_in">Signing in…</string>
+    <string name="auth_error_generic">Could not complete sign-in. Please try again.</string>
+    <string name="auth_config_missing">Google Sign-In configuration missing.</string>
+
+    <string name="profile_edit_button">Edit Profile &amp; Photo</string>
+    <string name="profile_edit_title">Edit Student Profile</string>
+    <string name="profile_change_photo">Choose / Change Photo</string>
+    <string name="profile_remove_photo">Remove Photo</string>
+    <string name="profile_photo_updated">Photo selected! Tap Save below to sync to cloud.</string>
+    <string name="profile_photo_failed">Could not process image. Please pick another photo.</string>
+    <string name="profile_full_name_label">Student Full Name</string>
+    <string name="profile_username_label">Unique Username</string>
+    <string name="profile_username_hint">Use 3–24 lowercase letters, numbers, or _</string>
+    <string name="profile_username_checking">Checking availability…</string>
+    <string name="profile_username_available">Username is available</string>
+    <string name="profile_username_taken">This username is already taken. Choose another.</string>
+    <string name="profile_username_invalid">Use 3–24 lowercase letters, digits, or _ only.</string>
+    <string name="profile_target_exam_label">Target Exam (e.g., MPSC, Police Bharti, Talathi)</string>
+    <string name="profile_district_label">District / City</string>
+    <string name="profile_bio_label">Study Goal / Bio</string>
+    <string name="profile_save_success">Profile synced safely to your cloud account!</string>
+    <string name="profile_error_name_required">Please enter your full name.</string>
+    <string name="profile_error_save_failed">Could not save profile. Check connection and inputs.</string>
+    <string name="profile_synced_badge">Cloud Account Synced</string>
+    <string name="profile_complete_prompt">Edit your profile to claim a unique @username and add your photo.</string>
+    <string name="profile_sign_out">Sign Out</string>
+    <string name="profile_sign_out_confirm_title">Sign Out of Account?</string>
+    <string name="profile_sign_out_confirm_body">Your profile and practice history remain safely stored in your Google account for sign-in on any device.</string>
+    <string name="profile_sign_out_confirm_yes">Sign Out</string>
 </resources>

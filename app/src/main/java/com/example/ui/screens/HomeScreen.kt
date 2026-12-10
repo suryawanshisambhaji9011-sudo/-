@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Settings
@@ -45,9 +44,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.remote.CloudStudentProfile
 import com.example.domain.model.DashboardFeature
 import com.example.ui.components.FeatureCard
 import com.example.ui.components.SpardhaBrandEmblem
+import com.example.ui.components.StudentAvatar
 import com.example.ui.components.rememberMultiTapTrigger
 import com.example.ui.theme.SpardhaDeepRoyal
 import com.example.ui.theme.SpardhaPrimaryBlue
@@ -74,6 +75,8 @@ fun HomeScreen(
   onSettingsClick: () -> Unit,
   onAdminLogoTriggered: () -> Unit,
   modifier: Modifier = Modifier,
+  studentProfile: CloudStudentProfile? = null,
+  fallbackDisplayName: String = "",
 ) {
   BoxWithConstraints(
     modifier = modifier
@@ -95,6 +98,8 @@ fun HomeScreen(
           contentAlignment = Alignment.Center,
         ) {
           HomeHeroCard(
+            studentProfile = studentProfile,
+            fallbackDisplayName = fallbackDisplayName,
             onProfileClick = onProfileClick,
             onSettingsClick = onSettingsClick,
             onAdminLogoTriggered = onAdminLogoTriggered,
@@ -189,6 +194,8 @@ fun HomeScreen(
 
 @Composable
 private fun HomeHeroCard(
+  studentProfile: CloudStudentProfile?,
+  fallbackDisplayName: String,
   onProfileClick: () -> Unit,
   onSettingsClick: () -> Unit,
   onAdminLogoTriggered: () -> Unit,
@@ -310,25 +317,32 @@ private fun HomeHeroCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
           ) {
-            Image(
-              painter = painterResource(id = R.drawable.img_student_avatar),
-              contentDescription = stringResource(id = R.string.cd_student_avatar),
-              contentScale = ContentScale.Crop,
-              modifier = Modifier
-                .size(42.dp)
-                .clip(CircleShape)
-                .border(1.5.dp, Color.White.copy(alpha = 0.7f), CircleShape),
+            StudentAvatar(
+              photoBase64 = studentProfile?.photoBase64.orEmpty(),
+              size = 42.dp,
+              borderColor = Color.White.copy(alpha = 0.75f),
+              borderWidth = 1.5.dp,
             )
+            val resolvedName = studentProfile?.fullName?.takeIf { it.isNotBlank() }
+              ?: fallbackDisplayName.takeIf { it.isNotBlank() }
+              ?: stringResource(id = R.string.student_name_placeholder)
+            val resolvedSubtitle = buildString {
+              val uname = studentProfile?.username?.takeIf { it.isNotBlank() }
+              val exam = studentProfile?.targetExam?.takeIf { it.isNotBlank() }
+              if (uname != null) append("@$uname")
+              if (uname != null && exam != null) append(" • ")
+              if (exam != null) append(exam)
+            }.ifBlank { stringResource(id = R.string.profile_complete_prompt) }
             Column(modifier = Modifier.weight(1f)) {
               Text(
-                text = stringResource(id = R.string.student_name_placeholder),
+                text = resolvedName,
                 style = MaterialTheme.typography.titleSmall,
                 color = Color.White,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
               )
               Text(
-                text = stringResource(id = R.string.student_id_placeholder),
+                text = resolvedSubtitle,
                 style = MaterialTheme.typography.bodySmall,
                 color = Color.White.copy(alpha = 0.85f),
                 maxLines = 1,

@@ -4,13 +4,19 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextReplacement
 import com.example.data.model.AppLanguage
 import com.example.data.model.ThemeMode
 import com.example.data.model.UserPreferences
 import com.example.data.preferences.UserPreferencesRepository
+import com.example.data.remote.CloudStudentProfile
+import com.example.data.remote.CloudTestAttempt
+import com.example.data.remote.StudentCloudRepository
+import com.example.data.remote.UsernameAvailability
 import com.example.data.repository.SpardhaRepository
 import com.example.domain.model.AttemptReviewDetail
 import com.example.domain.model.AttemptSummary
@@ -23,6 +29,8 @@ import com.example.domain.model.TestPaperSummary
 import com.example.domain.usecase.ObserveUserPreferencesUseCase
 import com.example.domain.usecase.UpdateLanguageUseCase
 import com.example.domain.usecase.UpdateThemeModeUseCase
+import com.example.ui.auth.AuthSessionState
+import com.example.ui.auth.AuthSessionUser
 import com.example.ui.navigation.SpardhaApp
 import com.example.ui.theme.SpardhaLiveTheme
 import com.example.ui.viewmodel.ExamContentViewModel
@@ -59,6 +67,70 @@ class SpardhaUiTest {
     override suspend fun updateSnoozedVersionCode(versionCode: Int) {
       prefs.value = prefs.value.copy(snoozedUpdateVersionCode = versionCode)
     }
+
+    override suspend fun updateLastSignedInUid(uid: String) {
+      prefs.value = prefs.value.copy(lastSignedInUid = uid)
+    }
+  }
+
+  private class FakeStudentCloudRepository : StudentCloudRepository {
+    val profileFlow = MutableStateFlow<CloudStudentProfile?>(
+      CloudStudentProfile(
+        id = "test_uid_1",
+        userId = "test_uid_1",
+        fullName = "Aarav Patil",
+        username = "aarav_mpsc",
+        email = "aarav@example.com",
+        targetExam = "MPSC",
+        district = "Pune",
+      ),
+    )
+    val attemptsFlow = MutableStateFlow<List<CloudTestAttempt>>(emptyList())
+
+    override fun observeStudentProfile(userId: String): Flow<CloudStudentProfile?> = profileFlow
+
+    override fun observeCloudAttempts(userId: String): Flow<List<CloudTestAttempt>> = attemptsFlow
+
+    override suspend fun ensureInitialProfileExists(
+      userId: String,
+      displayName: String,
+      email: String,
+    ): Result<Unit> = Result.success(Unit)
+
+    override suspend fun checkUsernameAvailability(
+      rawUsername: String,
+      currentUid: String,
+    ): Result<UsernameAvailability> = Result.success(UsernameAvailability.AVAILABLE)
+
+    override suspend fun saveProfileAndUsername(
+      userId: String,
+      previousUsername: String,
+      fullName: String,
+      rawUsername: String,
+      email: String,
+      targetExam: String,
+      district: String,
+      bio: String,
+      photoBase64: String,
+    ): Result<Unit> {
+      profileFlow.value = CloudStudentProfile(
+        id = userId,
+        userId = userId,
+        fullName = fullName.trim(),
+        username = rawUsername.trim().lowercase(),
+        email = email,
+        targetExam = targetExam.trim(),
+        district = district.trim(),
+        bio = bio.trim(),
+        photoBase64 = photoBase64,
+      )
+      return Result.success(Unit)
+    }
+
+    override suspend fun syncAttemptToCloud(
+      userId: String,
+      attempt: CloudTestAttempt,
+    ): Result<Unit> = Result.success(Unit)
   }
 
   private class FakeSpardhaRepository : SpardhaRepository {
@@ -126,24 +198,30 @@ class SpardhaUiTest {
     override suspend fun unpublishToDraft(testPaperId: Long) = Unit
   }
 
-  private fun createMainViewModel(): MainViewModel {
-    val repo = InMemoryPreferencesRepo()
-    return MainViewModel(
-      observeUserPreferences = ObserveUserPreferencesUseCase(repo),
-      updateThemeModeUseCase = UpdateThemeModeUseCase(repo),
-      updateLanguageUseCase = UpdateLanguageUseCase(repo),
+  private fun createMainViewModel(prefsRepo: InMemoryPreferencesRepo): MainViewModel =
+    MainViewModel(
+      observeUserPreferences = ObserveUserPreferencesUseCase(prefsRepo),
+      updateThemeModeUseCase = UpdateThemeModeUseCase(prefsRepo),
+      updateLanguageUseCase = UpdateLanguageUseCase(prefsRepo),
     ).apply {
       completeSplash()
     }
-  }
 
-  private fun createExamViewModel(): ExamContentViewModel =
-    ExamContentViewModel(FakeSpardhaRepository())
+  private fun signedInSession(): AuthSessionState = AuthSessionState.SignedIn(
+    AuthSessionUser(
+      uid = "test_uid_1",
+      displayName = "Aarav Patil",
+      email = "aarav@example.com",
+    ),
+  )
 
   @Test
-  fun `home dashboard navigates live test and shows coming soon for AI learning`() {
-    val mainViewModel = createMainViewModel()
-    val examViewModel = createExamViewModel()
+  fun `signed out state displays AuthScreen with Google Sign-In button`() {
+    val prefsRepo = InMemoryPreferencesRepo()
+    val mainViewModel = createMainViewModel(prefsRepo)
+    val spardhaRepo = FakeSpardhaRepository()
+    val examViewModel = ExamContentViewModel(spardhaRepo)
+
     composeTestRule.setContent {
       SpardhaLiveTheme {
         SpardhaApp(
@@ -154,6 +232,40 @@ class SpardhaUiTest {
             isPreferencesLoaded = true,
             isSplashFinished = true,
           ),
+          preferencesRepository = prefsRepo,
+          spardhaRepository = spardhaRepo,
+          studentCloudRepository = FakeStudentCloudRepository(),
+          authSessionOverride = AuthSessionState.SignedOut,
+        )
+      }
+    }
+
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("auth_screen").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("google_sign_in_button").performScrollTo().assertIsDisplayed()
+  }
+
+  @Test
+  fun `home dashboard navigates live test and shows coming soon for AI learning`() {
+    val prefsRepo = InMemoryPreferencesRepo()
+    val mainViewModel = createMainViewModel(prefsRepo)
+    val spardhaRepo = FakeSpardhaRepository()
+    val examViewModel = ExamContentViewModel(spardhaRepo)
+
+    composeTestRule.setContent {
+      SpardhaLiveTheme {
+        SpardhaApp(
+          viewModel = mainViewModel,
+          examViewModel = examViewModel,
+          uiState = MainUiState(
+            preferences = UserPreferences(),
+            isPreferencesLoaded = true,
+            isSplashFinished = true,
+          ),
+          preferencesRepository = prefsRepo,
+          spardhaRepository = spardhaRepo,
+          studentCloudRepository = FakeStudentCloudRepository(),
+          authSessionOverride = signedInSession(),
         )
       }
     }
@@ -176,8 +288,11 @@ class SpardhaUiTest {
 
   @Test
   fun `bottom navigation switches across all five screens and settings`() {
-    val mainViewModel = createMainViewModel()
-    val examViewModel = createExamViewModel()
+    val prefsRepo = InMemoryPreferencesRepo()
+    val mainViewModel = createMainViewModel(prefsRepo)
+    val spardhaRepo = FakeSpardhaRepository()
+    val examViewModel = ExamContentViewModel(spardhaRepo)
+
     composeTestRule.setContent {
       SpardhaLiveTheme {
         SpardhaApp(
@@ -188,6 +303,10 @@ class SpardhaUiTest {
             isPreferencesLoaded = true,
             isSplashFinished = true,
           ),
+          preferencesRepository = prefsRepo,
+          spardhaRepository = spardhaRepo,
+          studentCloudRepository = FakeStudentCloudRepository(),
+          authSessionOverride = signedInSession(),
         )
       }
     }
@@ -221,9 +340,12 @@ class SpardhaUiTest {
   }
 
   @Test
-  fun `five taps on logo opens admin pin dialog and pin 2580 opens admin panel`() {
-    val mainViewModel = createMainViewModel()
-    val examViewModel = createExamViewModel()
+  fun `profile screen opens edit profile and saves updated username`() {
+    val prefsRepo = InMemoryPreferencesRepo()
+    val mainViewModel = createMainViewModel(prefsRepo)
+    val spardhaRepo = FakeSpardhaRepository()
+    val examViewModel = ExamContentViewModel(spardhaRepo)
+
     composeTestRule.setContent {
       SpardhaLiveTheme {
         SpardhaApp(
@@ -234,6 +356,50 @@ class SpardhaUiTest {
             isPreferencesLoaded = true,
             isSplashFinished = true,
           ),
+          preferencesRepository = prefsRepo,
+          spardhaRepository = spardhaRepo,
+          studentCloudRepository = FakeStudentCloudRepository(),
+          authSessionOverride = signedInSession(),
+        )
+      }
+    }
+
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("nav_profile").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("edit_profile_button").performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("edit_profile_screen").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("edit_username_input").performScrollTo().performTextReplacement("aarav_topper")
+    composeTestRule.onNodeWithTag("save_profile_button").performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("profile_screen").assertIsDisplayed()
+    composeTestRule.onNodeWithText("@aarav_topper").assertIsDisplayed()
+  }
+
+  @Test
+  fun `five taps on logo opens admin pin dialog and pin 2580 opens admin panel`() {
+    val prefsRepo = InMemoryPreferencesRepo()
+    val mainViewModel = createMainViewModel(prefsRepo)
+    val spardhaRepo = FakeSpardhaRepository()
+    val examViewModel = ExamContentViewModel(spardhaRepo)
+
+    composeTestRule.setContent {
+      SpardhaLiveTheme {
+        SpardhaApp(
+          viewModel = mainViewModel,
+          examViewModel = examViewModel,
+          uiState = MainUiState(
+            preferences = UserPreferences(),
+            isPreferencesLoaded = true,
+            isSplashFinished = true,
+          ),
+          preferencesRepository = prefsRepo,
+          spardhaRepository = spardhaRepo,
+          studentCloudRepository = FakeStudentCloudRepository(),
+          authSessionOverride = signedInSession(),
         )
       }
     }
@@ -256,17 +422,20 @@ class SpardhaUiTest {
 
   @Test
   fun `app update dialog displays update now and update later options`() {
-    val mainViewModel = createMainViewModel()
-    val examViewModel = createExamViewModel()
+    val prefsRepo = InMemoryPreferencesRepo()
+    val mainViewModel = createMainViewModel(prefsRepo)
+    val spardhaRepo = FakeSpardhaRepository()
+    val examViewModel = ExamContentViewModel(spardhaRepo)
     val updateInfo = com.example.domain.model.AppUpdateInfo(
-      latestVersionCode = 3,
-      latestVersionName = "1.2",
+      latestVersionCode = 4,
+      latestVersionName = "1.3",
       apkDownloadUrl = "https://github.com/suryawanshisambhaji9011-sudo/-/releases/download/latest/app-debug.apk",
       releaseNotesMr = "नवीन सुधारणा",
       releaseNotesHi = "नए सुधार",
       releaseNotesEn = "New updates",
       isForceUpdate = false,
     )
+
     composeTestRule.setContent {
       SpardhaLiveTheme {
         SpardhaApp(
@@ -278,6 +447,10 @@ class SpardhaUiTest {
             isSplashFinished = true,
             availableUpdate = updateInfo,
           ),
+          preferencesRepository = prefsRepo,
+          spardhaRepository = spardhaRepo,
+          studentCloudRepository = FakeStudentCloudRepository(),
+          authSessionOverride = signedInSession(),
         )
       }
     }
